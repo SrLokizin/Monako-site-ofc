@@ -1,0 +1,1 @@
+import{j as o}from"./index-DcVvxuxZ.js";function r(){return o.jsx("iframe",{src:"/monako-dashboard.html",title:"Monako Dashboard",style:{position:"fixed",inset:0,width:"100vw",height:"100vh",border:0,display:"block"}})}export{r as component};

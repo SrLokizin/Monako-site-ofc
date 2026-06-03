@@ -1,0 +1,1 @@
+import{j as t}from"./index-DcVvxuxZ.js";function e(){return t.jsx("iframe",{src:"/dist/client/Checkout-Pro.html",title:"Checkout — Pro",style:{position:"fixed",inset:0,width:"100vw",height:"100vh",border:0}})}export{e as component};

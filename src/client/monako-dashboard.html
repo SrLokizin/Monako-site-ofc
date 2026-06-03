@@ -1,0 +1,1950 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><base href="./">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Monako — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════
+   RESET & CSS VARS
+══════════════════════════════════════ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --black:  #161316;
+  --brown:  #453027;
+  --orange: #FF6D29;
+  --grey:   #BABABA;
+  --white:  #FFFFFF;
+  --card:   #1E1B1E;
+  --card2:  #1a181a;
+  --border: rgba(255,255,255,0.07);
+  --ob:     rgba(255,109,41,0.20);
+  --glass:  rgba(255,255,255,0.04);
+  --glass2: rgba(255,255,255,0.06);
+  --green:  #4CAF7D;
+  --blue:   #64A0FF;
+  --red:    #E05757;
+  --yellow: #FFB400;
+}
+html,body { height:100%; font-family:'Inter',-apple-system,sans-serif; background:var(--black); color:var(--white); -webkit-font-smoothing:antialiased; }
+::-webkit-scrollbar { width:4px; height:4px; }
+::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.08); border-radius:4px; }
+* { scrollbar-width:thin; scrollbar-color:rgba(255,255,255,0.08) transparent; }
+
+/* ══════════════════════════════════════
+   SHELL
+══════════════════════════════════════ */
+.shell { display:flex; height:100vh; overflow:hidden; }
+
+/* ══════════════════════════════════════
+   SIDEBAR
+══════════════════════════════════════ */
+.sidebar {
+  width:232px; min-width:232px;
+  background:var(--brown);
+  display:flex; flex-direction:column;
+  height:100%; overflow-y:auto; overflow-x:hidden;
+}
+.sidebar::-webkit-scrollbar { display:none; }
+.sb-logo { display:flex; align-items:center; gap:10px; padding:26px 20px 0; margin-bottom:18px; }
+.sb-logo-icon { width:32px; height:32px; border-radius:9px; background:var(--orange); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:900; color:var(--white); box-shadow:0 4px 12px rgba(255,109,41,0.4); flex-shrink:0; }
+.sb-logo-text { font-size:19px; font-weight:800; letter-spacing:-0.04em; }
+.sb-user { margin:0 14px 20px; display:flex; align-items:center; gap:10px; padding:10px 12px; background:rgba(0,0,0,0.2); border-radius:12px; border:1px solid rgba(255,255,255,0.06); }
+.sb-avatar { width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg,#FF6D29,#6B2E0E); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; border:2px solid rgba(255,109,41,0.35); flex-shrink:0; }
+.sb-user-info .u-name { font-size:12px; font-weight:600; line-height:1.2; }
+.sb-user-info .u-role { font-size:10px; color:rgba(186,186,186,0.5); margin-top:1px; }
+.sb-section { padding:0 14px; margin-bottom:4px; }
+.sb-section-label { font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:rgba(186,186,186,0.3); padding:0 8px; margin-bottom:6px; }
+.sb-nav { display:flex; flex-direction:column; gap:2px; }
+.sb-item { display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:10px; font-size:13px; font-weight:400; color:rgba(186,186,186,0.55); cursor:pointer; transition:background .15s,color .15s; border:1px solid transparent; user-select:none; }
+.sb-item:hover { background:rgba(255,255,255,0.06); color:rgba(186,186,186,0.9); }
+.sb-item.active { background:rgba(255,109,41,0.1); color:var(--white); font-weight:600; border-color:rgba(255,109,41,0.35); }
+.sb-item.active .sb-icon { color:var(--orange); }
+.sb-icon { width:16px; height:16px; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:rgba(186,186,186,0.4); }
+.sb-badge { margin-left:auto; background:var(--orange); color:#fff; font-size:9px; font-weight:700; width:16px; height:16px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.sb-divider { height:1px; background:rgba(255,255,255,0.05); margin:10px 14px; }
+.sb-footer { margin-top:auto; padding:12px 14px 20px; border-top:1px solid rgba(255,255,255,0.05); }
+.sb-toggle { display:flex; align-items:center; justify-content:space-between; padding:9px 12px; border-radius:10px; background:rgba(0,0,0,0.2); border:1px solid rgba(255,255,255,0.05); margin-top:4px; }
+.sb-toggle-left { display:flex; align-items:center; gap:9px; }
+.sb-toggle-info .t { font-size:12px; font-weight:500; color:rgba(255,255,255,0.7); }
+.sb-toggle-info .s { font-size:10px; color:rgba(186,186,186,0.3); margin-top:1px; }
+.sw { width:36px; height:20px; border-radius:100px; background:var(--orange); position:relative; flex-shrink:0; box-shadow:0 0 8px rgba(255,109,41,0.4); cursor:pointer; transition:background .2s; }
+.sw::after { content:''; position:absolute; top:3px; right:3px; width:14px; height:14px; border-radius:50%; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,0.3); transition:right .2s; }
+.sw.off { background:rgba(255,255,255,0.15); }
+.sw.off::after { right:auto; left:3px; }
+.sb-sair { display:flex; align-items:center; gap:9px; padding:8px 12px; margin-top:6px; border-radius:10px; font-size:12px; color:rgba(186,186,186,0.3); cursor:pointer; transition:color .2s,background .2s; }
+.sb-sair:hover { color:rgba(186,186,186,0.7); background:rgba(255,255,255,0.04); }
+
+/* ══════════════════════════════════════
+   MAIN
+══════════════════════════════════════ */
+.main { flex:1; background:var(--black); display:flex; flex-direction:column; overflow:hidden; min-width:0; }
+.topbar { padding:20px 28px 18px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); flex-shrink:0; }
+.tb-greeting { font-size:24px; font-weight:800; letter-spacing:-0.04em; line-height:1.1; }
+.tb-date { font-size:13px; color:rgba(186,186,186,0.45); font-weight:300; margin-top:3px; }
+.tb-right { display:flex; align-items:center; gap:10px; }
+.tb-icon { width:36px; height:36px; border-radius:50%; background:var(--glass2); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background .2s; position:relative; flex-shrink:0; }
+.tb-icon:hover { background:rgba(255,255,255,0.09); }
+.bell-dot { position:absolute; top:7px; right:7px; width:7px; height:7px; border-radius:50%; background:var(--orange); border:1.5px solid var(--black); box-shadow:0 0 6px var(--orange); }
+.tb-criar { background:var(--orange); color:#fff; border:none; padding:10px 20px; border-radius:100px; font-size:13px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:6px; box-shadow:0 4px 20px rgba(255,109,41,0.35); transition:transform .2s,box-shadow .2s; font-family:inherit; }
+.tb-criar:hover { transform:scale(1.04) translateY(-1px); box-shadow:0 8px 28px rgba(255,109,41,0.5); }
+.tb-ava { width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#FF6D29,#6B2E0E); border:2px solid rgba(255,109,41,0.3); flex-shrink:0; }
+.page-wrap { flex:1; overflow-y:auto; overflow-x:hidden; display:none; }
+.page-wrap.active { display:block; }
+.page-body { padding:24px 28px 40px; display:flex; flex-direction:column; gap:20px; }
+
+/* ══════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════ */
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+@keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+@keyframes slideIn { from{transform:translateX(100%)} to{transform:translateX(0)} }
+@keyframes overlayIn { from{opacity:0} to{opacity:1} }
+.page-body > * { animation:fadeUp .35s ease both; }
+.page-body > *:nth-child(1){animation-delay:.03s}
+.page-body > *:nth-child(2){animation-delay:.07s}
+.page-body > *:nth-child(3){animation-delay:.11s}
+.page-body > *:nth-child(4){animation-delay:.15s}
+.page-body > *:nth-child(5){animation-delay:.19s}
+
+/* ══════════════════════════════════════
+   GLASS CARDS
+══════════════════════════════════════ */
+.glass-card {
+  background:rgba(255,255,255,0.04);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:0 10px 40px rgba(0,0,0,0.25),inset 0 1px 0 rgba(255,255,255,0.04);
+  border-radius:18px;
+}
+.card-inner { padding:22px 24px; }
+.card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+.card-title { display:flex; align-items:center; gap:8px; font-size:15px; font-weight:700; letter-spacing:-0.02em; }
+.card-dot { width:7px; height:7px; border-radius:50%; background:var(--orange); box-shadow:0 0 8px var(--orange); flex-shrink:0; }
+.card-link { font-size:12px; color:rgba(186,186,186,0.4); display:flex; align-items:center; gap:4px; cursor:pointer; transition:color .2s; }
+.card-link:hover { color:var(--orange); }
+.section-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:rgba(186,186,186,0.3); margin-bottom:14px; }
+
+/* ══════════════════════════════════════
+   SKELETON LOADERS
+══════════════════════════════════════ */
+.skel {
+  background:linear-gradient(90deg,rgba(255,255,255,0.04) 25%,rgba(255,255,255,0.08) 50%,rgba(255,255,255,0.04) 75%);
+  background-size:200% 100%;
+  animation:shimmer 1.5s infinite;
+  border-radius:8px;
+}
+.skel-block { display:block; }
+
+/* ══════════════════════════════════════
+   EMPTY STATE
+══════════════════════════════════════ */
+.empty-state {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:14px; padding:60px 20px; text-align:center;
+}
+.empty-icon-wrap {
+  width:64px; height:64px; border-radius:50%;
+  border:1.5px solid rgba(255,255,255,0.12);
+  display:flex; align-items:center; justify-content:center;
+}
+.empty-title { font-size:15px; font-weight:700; color:rgba(255,255,255,0.7); }
+.empty-sub { font-size:13px; color:rgba(186,186,186,0.4); line-height:1.5; max-width:260px; }
+.empty-cta {
+  background:var(--orange); color:#fff; border:none;
+  padding:10px 22px; border-radius:100px; font-size:13px; font-weight:700;
+  cursor:pointer; font-family:inherit;
+  box-shadow:0 4px 20px rgba(255,109,41,0.35);
+  transition:transform .2s,box-shadow .2s;
+  display:flex; align-items:center; gap:7px; margin-top:4px;
+}
+.empty-cta:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(255,109,41,0.45); }
+
+/* ══════════════════════════════════════
+   METRIC CARDS
+══════════════════════════════════════ */
+.metrics-row { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.metric-card {
+  background:var(--card); border:1px solid var(--ob); border-radius:16px;
+  padding:18px 18px 15px; position:relative; overflow:hidden;
+  transition:transform .25s,border-color .25s,box-shadow .25s; cursor:default;
+}
+.metric-card::before { content:''; position:absolute; bottom:-1px; left:15%; right:15%; height:1px; background:var(--orange); opacity:.3; filter:blur(3px); }
+.metric-card:hover { transform:translateY(-3px); border-color:rgba(255,109,41,0.5); box-shadow:0 12px 40px rgba(0,0,0,.4),0 0 20px rgba(255,109,41,.1); }
+.mc-icon { width:30px; height:30px; border-radius:9px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
+.mc-icon.ora { background:rgba(255,109,41,0.1); border-color:rgba(255,109,41,0.2); }
+.mc-val { font-size:26px; font-weight:800; letter-spacing:-0.04em; line-height:1; color:var(--white); }
+.mc-val.ora { color:var(--orange); }
+.mc-label { font-size:12px; font-weight:500; color:rgba(186,186,186,0.6); margin-top:7px; }
+.mc-trend { font-size:10px; font-weight:600; margin-top:3px; }
+.mc-trend.up { color:var(--green); }
+.mc-trend.dn { color:var(--red); }
+
+/* ══════════════════════════════════════
+   FORM SYSTEM
+══════════════════════════════════════ */
+.form-group { margin-bottom:18px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.form-label { display:block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:rgba(186,186,186,0.5); margin-bottom:8px; }
+.form-input,
+.form-select,
+.form-textarea {
+  width:100%;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:10px;
+  padding:11px 14px;
+  color:var(--white);
+  font-size:13px;
+  font-family:inherit;
+  outline:none;
+  transition:border-color .2s,background .2s;
+  appearance:none;
+  -webkit-appearance:none;
+}
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus { border-color:rgba(255,109,41,0.5); background:rgba(255,255,255,0.08); }
+.form-input::placeholder,
+.form-textarea::placeholder { color:rgba(186,186,186,0.3); }
+.form-select { cursor:pointer; }
+.form-select option { background:#1E1B1E; }
+.form-textarea { resize:vertical; min-height:80px; line-height:1.5; }
+.form-hint { font-size:11px; color:rgba(186,186,186,0.35); margin-top:5px; }
+.form-divider { height:1px; background:rgba(255,255,255,0.06); margin:22px 0; }
+.form-submit {
+  background:var(--orange); color:#fff; border:none;
+  padding:12px 28px; border-radius:100px; font-size:13px; font-weight:700;
+  cursor:pointer; font-family:inherit;
+  box-shadow:0 4px 20px rgba(255,109,41,0.35);
+  transition:transform .2s,box-shadow .2s;
+  display:inline-flex; align-items:center; gap:7px;
+}
+.form-submit:hover { transform:translateY(-1px); box-shadow:0 8px 28px rgba(255,109,41,0.45); }
+.form-cancel {
+  background:none; color:rgba(186,186,186,0.6); border:1px solid rgba(255,255,255,0.1);
+  padding:12px 22px; border-radius:100px; font-size:13px; font-weight:600;
+  cursor:pointer; font-family:inherit; transition:all .2s;
+}
+.form-cancel:hover { background:rgba(255,255,255,0.06); color:var(--white); }
+.form-actions { display:flex; align-items:center; gap:10px; }
+.toggle-row { display:flex; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.05); }
+.toggle-row:last-child { border-bottom:none; }
+.toggle-row-info .t { font-size:13px; font-weight:600; color:var(--white); }
+.toggle-row-info .s { font-size:12px; color:rgba(186,186,186,0.4); margin-top:2px; }
+
+/* ══════════════════════════════════════
+   MODAL SYSTEM
+══════════════════════════════════════ */
+.modal-overlay {
+  position:fixed; inset:0; background:rgba(0,0,0,0.65);
+  backdrop-filter:blur(6px); z-index:1000;
+  display:none; align-items:center; justify-content:center;
+  animation:overlayIn .2s ease;
+}
+.modal-overlay.open { display:flex; }
+.modal {
+  background:#1E1B1E;
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:22px;
+  padding:28px 30px 24px;
+  width:520px; max-width:95vw; max-height:90vh;
+  overflow-y:auto;
+  box-shadow:0 30px 80px rgba(0,0,0,0.7);
+  animation:fadeUp .25s ease;
+  position:relative;
+}
+.modal-lg { width:680px; }
+.modal-title { font-size:19px; font-weight:800; letter-spacing:-0.03em; margin-bottom:22px; }
+.modal-close {
+  position:absolute; top:20px; right:20px;
+  width:30px; height:30px; border-radius:50%;
+  background:rgba(255,255,255,0.06); border:1px solid var(--border);
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+  font-size:16px; color:rgba(186,186,186,0.6); transition:all .2s; line-height:1;
+}
+.modal-close:hover { background:rgba(255,255,255,0.12); color:#fff; }
+
+/* ══════════════════════════════════════
+   SLIDE-OVER (Client Detail)
+══════════════════════════════════════ */
+.slideover-overlay {
+  position:fixed; inset:0; background:rgba(0,0,0,0.5);
+  backdrop-filter:blur(4px); z-index:900;
+  display:none;
+}
+.slideover-overlay.open { display:block; }
+.slideover {
+  position:fixed; top:0; right:0; bottom:0;
+  width:480px; max-width:95vw;
+  background:#1a181a;
+  border-left:1px solid rgba(255,255,255,0.08);
+  box-shadow:-20px 0 60px rgba(0,0,0,0.5);
+  z-index:901;
+  display:none;
+  flex-direction:column;
+  overflow-y:auto;
+  transform:translateX(100%);
+  transition:transform .3s cubic-bezier(0.4,0,0.2,1);
+}
+.slideover.open { display:flex; transform:translateX(0); }
+.slideover-header { padding:24px 24px 20px; border-bottom:1px solid var(--border); display:flex; align-items:flex-start; justify-content:space-between; }
+.slideover-body { padding:24px; flex:1; overflow-y:auto; }
+.slideover-close { width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,0.06); border:1px solid var(--border); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:16px; color:rgba(186,186,186,0.6); transition:all .2s; flex-shrink:0; }
+.slideover-close:hover { background:rgba(255,255,255,0.12); color:#fff; }
+
+/* ══════════════════════════════════════
+   TABLE SYSTEM
+══════════════════════════════════════ */
+.table-wrap { overflow-x:auto; }
+.data-table { width:100%; border-collapse:separate; border-spacing:0 5px; }
+.data-table th { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:rgba(186,186,186,0.3); padding:0 14px 8px; text-align:left; white-space:nowrap; }
+.data-table td { padding:13px 14px; background:rgba(255,255,255,0.03); font-size:13px; color:rgba(186,186,186,0.8); transition:background .2s; white-space:nowrap; }
+.data-table tr:hover td { background:rgba(255,255,255,0.06); cursor:pointer; }
+.data-table td:first-child { border-radius:12px 0 0 12px; }
+.data-table td:last-child  { border-radius:0 12px 12px 0; }
+.cell-name { display:flex; align-items:center; gap:10px; }
+.cell-avt { width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; color:#fff; flex-shrink:0; }
+.cell-main { font-size:13px; font-weight:600; color:var(--white); }
+.cell-sub  { font-size:11px; color:rgba(186,186,186,0.4); margin-top:1px; }
+.tag { display:inline-flex; align-items:center; background:rgba(255,109,41,0.1); border:1px solid rgba(255,109,41,0.2); color:var(--orange); font-size:10px; font-weight:700; padding:2px 8px; border-radius:100px; margin:1px; }
+.tag.vip  { background:rgba(255,215,0,0.1); border-color:rgba(255,215,0,0.2); color:#FFD700; }
+.tag.new  { background:rgba(76,175,125,0.1); border-color:rgba(76,175,125,0.2); color:var(--green); }
+.tag.grey { background:rgba(186,186,186,0.08); border-color:rgba(186,186,186,0.15); color:rgba(186,186,186,0.5); }
+.badge-status { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; padding:3px 10px; border-radius:100px; }
+.badge-active   { background:rgba(76,175,125,0.12); color:var(--green); border:1px solid rgba(76,175,125,0.25); }
+.badge-pending  { background:rgba(255,109,41,0.12); color:var(--orange); border:1px solid rgba(255,109,41,0.25); }
+.badge-inactive { background:rgba(186,186,186,0.08); color:rgba(186,186,186,0.5); border:1px solid rgba(186,186,186,0.15); }
+.badge-expired  { background:rgba(224,87,87,0.1); color:var(--red); border:1px solid rgba(224,87,87,0.2); }
+
+/* ══════════════════════════════════════
+   TOOLBAR (search + filters)
+══════════════════════════════════════ */
+.toolbar { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.search-bar { flex:1; min-width:220px; background:var(--glass); border:1px solid var(--border); border-radius:12px; padding:10px 14px; display:flex; align-items:center; gap:10px; }
+.search-input { background:none; border:none; color:var(--white); font-size:13px; font-family:inherit; flex:1; outline:none; }
+.search-input::placeholder { color:rgba(186,186,186,0.3); }
+.btn-ghost { background:var(--glass); border:1px solid var(--border); color:rgba(186,186,186,0.6); font-size:12px; font-weight:600; padding:10px 16px; border-radius:12px; cursor:pointer; font-family:inherit; display:flex; align-items:center; gap:6px; transition:all .2s; }
+.btn-ghost:hover { background:rgba(255,255,255,0.08); color:#fff; }
+.btn-primary { background:var(--orange); color:#fff; border:none; font-size:12px; font-weight:700; padding:10px 18px; border-radius:12px; cursor:pointer; font-family:inherit; display:flex; align-items:center; gap:6px; box-shadow:0 4px 14px rgba(255,109,41,0.3); transition:all .2s; }
+.btn-primary:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(255,109,41,0.45); }
+.btn-sm { padding:6px 14px; font-size:11px; border-radius:9px; }
+
+/* ══════════════════════════════════════
+   APPOINTMENT ROWS
+══════════════════════════════════════ */
+.appt-row { display:flex; align-items:center; gap:14px; padding:12px 10px; border-bottom:1px solid rgba(255,255,255,0.05); cursor:pointer; border-radius:8px; transition:background .2s; }
+.appt-row:last-child { border-bottom:none; }
+.appt-row:hover { background:rgba(255,255,255,0.03); }
+.appt-time { font-size:12px; font-weight:700; color:rgba(186,186,186,0.6); min-width:44px; }
+.appt-line { width:3px; height:36px; border-radius:2px; flex-shrink:0; }
+.appt-info { flex:1; }
+.appt-name { font-size:13px; font-weight:600; color:var(--white); }
+.appt-meta { font-size:11px; color:rgba(186,186,186,0.45); margin-top:2px; }
+.s-confirmed { background:rgba(76,175,125,0.15); color:var(--green); border:1px solid rgba(76,175,125,0.25); font-size:10px; font-weight:700; padding:3px 9px; border-radius:100px; }
+.s-pending   { background:rgba(255,109,41,0.12); color:var(--orange); border:1px solid rgba(255,109,41,0.25); font-size:10px; font-weight:700; padding:3px 9px; border-radius:100px; }
+.s-done      { background:rgba(186,186,186,0.1); color:rgba(186,186,186,0.5); border:1px solid rgba(186,186,186,0.15); font-size:10px; font-weight:700; padding:3px 9px; border-radius:100px; }
+.s-cancelled { background:rgba(224,87,87,0.1); color:var(--red); border:1px solid rgba(224,87,87,0.2); font-size:10px; font-weight:700; padding:3px 9px; border-radius:100px; }
+
+/* ══════════════════════════════════════
+   NOTIFICATION / ALERT ITEMS
+══════════════════════════════════════ */
+.alert-item { display:flex; align-items:flex-start; gap:12px; padding:14px 16px; border-radius:13px; border:1px solid; margin-bottom:8px; }
+.alert-item.warn   { background:rgba(255,180,0,0.06);  border-color:rgba(255,180,0,0.2); }
+.alert-item.danger { background:rgba(224,87,87,0.06);  border-color:rgba(224,87,87,0.2); }
+.alert-item.info   { background:rgba(100,160,255,0.06); border-color:rgba(100,160,255,0.2); }
+.alert-icon { width:32px; height:32px; border-radius:9px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.alert-text { font-size:13px; font-weight:600; color:var(--white); }
+.alert-sub  { font-size:11px; color:rgba(186,186,186,0.45); margin-top:2px; }
+.alert-action { margin-left:auto; align-self:center; background:none; border:1px solid rgba(255,255,255,0.12); color:rgba(186,186,186,0.6); font-size:11px; font-weight:600; padding:4px 12px; border-radius:100px; cursor:pointer; font-family:inherit; transition:all .2s; white-space:nowrap; flex-shrink:0; }
+.alert-action:hover { background:rgba(255,255,255,0.08); color:#fff; }
+
+/* ══════════════════════════════════════
+   NOTIF LIST
+══════════════════════════════════════ */
+.notif-item { display:flex; align-items:flex-start; gap:14px; padding:16px 18px; border-radius:14px; background:var(--glass); border:1px solid var(--border); transition:background .2s; cursor:pointer; position:relative; margin-bottom:8px; }
+.notif-item:hover { background:rgba(255,255,255,0.06); }
+.notif-item.unread { border-color:rgba(255,109,41,0.2); }
+.notif-unread-dot { position:absolute; top:20px; left:-5px; width:8px; height:8px; border-radius:50%; background:var(--orange); box-shadow:0 0 6px var(--orange); }
+.notif-icon { width:38px; height:38px; border-radius:11px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.notif-title { font-size:13px; font-weight:600; color:var(--white); }
+.notif-desc  { font-size:12px; color:rgba(186,186,186,0.5); margin-top:3px; line-height:1.4; }
+.notif-time  { font-size:11px; color:rgba(186,186,186,0.3); margin-top:5px; }
+.filter-pills { display:flex; gap:6px; flex-wrap:wrap; }
+.filter-pill { background:var(--glass); border:1px solid var(--border); color:rgba(186,186,186,0.5); font-size:12px; font-weight:600; padding:7px 16px; border-radius:100px; cursor:pointer; font-family:inherit; transition:all .2s; }
+.filter-pill.active { background:rgba(255,109,41,0.12); border-color:rgba(255,109,41,0.35); color:var(--orange); }
+
+/* ══════════════════════════════════════
+   CALENDAR
+══════════════════════════════════════ */
+.cal-topbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; gap:12px; flex-wrap:wrap; }
+.cal-views { display:flex; gap:4px; background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:10px; padding:4px; }
+.cal-view-btn { padding:6px 14px; border-radius:7px; font-size:12px; font-weight:600; color:rgba(186,186,186,0.5); cursor:pointer; border:none; background:none; font-family:inherit; transition:all .2s; }
+.cal-view-btn.active { background:var(--orange); color:#fff; box-shadow:0 2px 10px rgba(255,109,41,0.35); }
+.cal-nav { display:flex; align-items:center; gap:10px; }
+.cal-nav-btn { width:32px; height:32px; border-radius:8px; background:var(--glass2); border:1px solid var(--border); color:var(--grey); cursor:pointer; display:flex; align-items:center; justify-content:center; font-family:inherit; font-size:14px; transition:all .2s; }
+.cal-nav-btn:hover { background:rgba(255,255,255,0.1); color:#fff; }
+.cal-month-label { font-size:16px; font-weight:700; letter-spacing:-0.02em; min-width:160px; text-align:center; }
+.cal-weekdays { display:grid; grid-template-columns:repeat(7,1fr); gap:2px; margin-bottom:6px; }
+.cal-weekday { text-align:center; font-size:11px; font-weight:700; color:rgba(186,186,186,0.3); padding:8px 0; text-transform:uppercase; letter-spacing:.08em; }
+.cal-days { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+.cal-day { background:var(--glass); border:1px solid var(--border); border-radius:12px; padding:10px 8px 8px; min-height:90px; cursor:pointer; transition:border-color .2s,background .2s; position:relative; }
+.cal-day:hover { background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.14); }
+.cal-day.today { border-color:rgba(255,109,41,0.5); background:rgba(255,109,41,0.05); }
+.cal-day.other { opacity:.4; }
+.cal-day-num { font-size:13px; font-weight:700; color:rgba(186,186,186,0.6); }
+.cal-day.today .cal-day-num { color:var(--orange); font-weight:800; }
+.cal-event { margin-top:4px; padding:3px 6px; border-radius:5px; font-size:10px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.c1 { background:rgba(255,109,41,0.2); color:var(--orange); }
+.c2 { background:rgba(76,175,125,0.18); color:var(--green); }
+.c3 { background:rgba(100,160,255,0.18); color:var(--blue); }
+
+/* ══════════════════════════════════════
+   SERVICE / TEAM CARDS
+══════════════════════════════════════ */
+.cards-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px; }
+.item-card { background:var(--glass); border:1px solid var(--border); border-radius:18px; padding:20px 22px; transition:border-color .2s,transform .2s; cursor:default; }
+.item-card:hover { border-color:rgba(255,109,41,0.3); transform:translateY(-2px); }
+.pill-toggle { width:34px; height:18px; border-radius:100px; background:var(--orange); position:relative; cursor:pointer; transition:background .2s; flex-shrink:0; }
+.pill-toggle::after { content:''; position:absolute; top:2px; right:2px; width:14px; height:14px; border-radius:50%; background:#fff; transition:right .2s; }
+.pill-toggle.off { background:rgba(255,255,255,0.15); }
+.pill-toggle.off::after { right:auto; left:2px; }
+
+/* SETTINGS */
+.settings-layout { display:grid; grid-template-columns:200px 1fr; gap:20px; min-height:0; }
+.settings-nav { display:flex; flex-direction:column; gap:2px; }
+.settings-nav-item { display:flex; align-items:center; gap:9px; padding:10px 12px; border-radius:10px; font-size:13px; color:rgba(186,186,186,0.55); cursor:pointer; transition:all .2s; border:1px solid transparent; }
+.settings-nav-item:hover { background:rgba(255,255,255,0.06); color:rgba(186,186,186,0.9); }
+.settings-nav-item.active { background:rgba(255,109,41,0.1); color:#fff; font-weight:600; border-color:rgba(255,109,41,0.35); }
+.settings-section { display:none; }
+.settings-section.active { display:block; }
+.settings-section-title { font-size:19px; font-weight:800; letter-spacing:-0.03em; margin-bottom:6px; }
+.settings-section-sub { font-size:13px; color:rgba(186,186,186,0.45); margin-bottom:24px; }
+.hour-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+.hour-day { background:var(--glass); border:1px solid var(--border); border-radius:12px; padding:12px 10px; text-align:center; }
+.hour-day-name { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:rgba(186,186,186,0.4); margin-bottom:8px; }
+.hour-day-toggle { margin:0 auto 10px; }
+.plan-card { background:linear-gradient(135deg,rgba(255,109,41,0.12),rgba(69,48,39,0.5)); border:1px solid rgba(255,109,41,0.25); border-radius:18px; padding:24px; margin-bottom:14px; }
+.plan-name { font-size:22px; font-weight:800; letter-spacing:-0.03em; margin-bottom:4px; }
+.plan-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(255,109,41,0.2); border:1px solid rgba(255,109,41,0.35); color:var(--orange); font-size:11px; font-weight:700; padding:5px 12px; border-radius:100px; }
+.plan-badge-dot { width:6px; height:6px; border-radius:50%; background:var(--orange); animation:pulse 2s infinite; display:inline-block; }
+
+/* PUBLIC PAGE EDITOR */
+.pub-editor { display:grid; grid-template-columns:1fr 1fr; gap:20px; min-height:600px; }
+.pub-preview { background:var(--glass); border:1px solid var(--border); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; }
+.pub-preview-bar { padding:12px 16px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:8px; flex-shrink:0; }
+.pub-preview-dot { width:8px; height:8px; border-radius:50%; }
+.pub-preview-url { flex:1; background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:7px; padding:5px 10px; font-size:11px; color:rgba(186,186,186,0.5); }
+.pub-preview-body { flex:1; padding:20px; overflow-y:auto; }
+.pub-preview-hero { border-radius:12px; overflow:hidden; margin-bottom:16px; height:120px; background:linear-gradient(135deg,var(--brown),#2a1a14); display:flex; align-items:center; justify-content:center; }
+.pub-preview-logo { width:48px; height:48px; border-radius:12px; background:var(--orange); display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:900; color:#fff; box-shadow:0 4px 12px rgba(255,109,41,0.4); }
+.pub-preview-name { font-size:18px; font-weight:800; text-align:center; margin-bottom:4px; }
+.pub-preview-desc { font-size:12px; color:rgba(186,186,186,0.5); text-align:center; margin-bottom:16px; }
+.pub-preview-btn { width:100%; background:var(--orange); color:#fff; border:none; padding:12px; border-radius:12px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; }
+.pub-view-toggle { display:flex; gap:4px; background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:8px; padding:3px; }
+.pub-view-btn { padding:5px 12px; border-radius:6px; font-size:11px; font-weight:600; color:rgba(186,186,186,0.5); cursor:pointer; border:none; background:none; font-family:inherit; transition:all .2s; }
+.pub-view-btn.active { background:var(--orange); color:#fff; }
+
+/* FINANCIAL CHARTS */
+.fin-bar-chart { display:flex; align-items:flex-end; gap:8px; height:120px; }
+.fin-bar-item { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; }
+.fin-bar { width:100%; border-radius:5px 5px 0 0; background:linear-gradient(180deg,rgba(255,109,41,0.7),rgba(255,109,41,0.25)); transition:height .5s ease; }
+.fin-bar-label { font-size:10px; color:rgba(186,186,186,0.35); }
+.fin-bar-val { font-size:10px; font-weight:700; color:rgba(255,109,41,0.8); }
+
+/* RESPONSIVE */
+@media (max-width:1100px) { .metrics-row{grid-template-columns:repeat(2,1fr)} .pub-editor{grid-template-columns:1fr} }
+@media (max-width:900px) {
+  .sidebar{width:60px;min-width:60px;}
+  .sb-logo-text,.sb-user-info,.sb-section-label,.sb-item span:not(.sb-icon),.sb-toggle-info,.sb-sair span,.sb-badge{display:none}
+  .sb-logo{padding:20px 14px 0;justify-content:center}
+  .sb-user{justify-content:center;margin:0 8px 16px;padding:8px}
+  .sb-section{padding:0 8px}
+  .sb-item{padding:10px;justify-content:center}
+  .sb-footer{padding:10px 8px 16px}
+  .sb-toggle{justify-content:center}
+  .settings-layout{grid-template-columns:1fr}
+  .topbar{padding:16px 18px}
+  .page-body{padding:16px 18px 28px}
+}
+@media (max-width:640px) {
+  .metrics-row{grid-template-columns:1fr 1fr}
+  .cards-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ═══════════════════ SIDEBAR ═══════════════════ -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-icon">M</div>
+    <span class="sb-logo-text">Monako</span>
+  </div>
+  <div class="sb-user">
+    <div class="sb-avatar">AS</div>
+    <div class="sb-user-info">
+      <div class="u-name" id="sb-estab-name">Studio Monako</div>
+      <div class="u-role">Proprietário</div>
+    </div>
+  </div>
+  <div class="sb-section">
+    <div class="sb-section-label">Páginas</div>
+    <div class="sb-nav">
+      <div class="sb-item active" data-page="home" onclick="navigate('home')">
+        <span class="sb-icon"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><rect x="1.5" y="1.5" width="5" height="5" rx="1.5" fill="currentColor"/><rect x="8.5" y="1.5" width="5" height="5" rx="1.5" fill="currentColor" opacity=".5"/><rect x="1.5" y="8.5" width="5" height="5" rx="1.5" fill="currentColor" opacity=".5"/><rect x="8.5" y="8.5" width="5" height="5" rx="1.5" fill="currentColor" opacity=".5"/></svg></span>
+        Dashboard
+      </div>
+      <div class="sb-item" data-page="calendar" onclick="navigate('calendar')">
+        <span class="sb-icon"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><rect x="1.5" y="1.5" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M5 1.5v3M10 1.5v3M1.5 7.5h12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+        Calendário
+      </div>
+      <div class="sb-item" data-page="clients" onclick="navigate('clients')">
+        <span class="sb-icon"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="5.5" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M2 13.5c0-3 2.5-4 5.5-4s5.5 1 5.5 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+        Clientes
+      </div>
+      <div class="sb-item" data-page="birthdays" onclick="navigate('birthdays')">
+        <span class="sb-icon"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M7.5 1.5l5.5 2.5v4c0 3.5-2.5 5.5-5.5 6C4.5 13.5 2 11.5 2 8V4L7.5 1.5Z" stroke="currentColor" stroke-width="1.3"/></svg></span>
+        Aniversariantes
+      </div>
+      <div class="sb-item" data-page="services" onclick="navigate('services')">
+        <span class="sb-icon"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M5.5 9.5L3 12M9.5 9.5L12 12M5 7.5C3.5 6.5 3 5 3 3.5 3 2.5 3.5 1.5 4.5 1.5c1 0 2 1 3 1s2-1 3-1c1 0 1.5 1 1.5 2 0 1.5-.5 3-2 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="7.5" cy="8" rx="2.5" ry="1.5" stroke="currentColor" stroke-width="1.3"/></svg></span>
+        Serviços
+      </div>
+      <div class="sb-item" data-page="team" onclick="navigate('team')">
+        <span class="sb-icon"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="5" cy="5" r="2.5" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="5" r="2.5" stroke="currentColor" stroke-width="1.3"/><path d="M1 13c0-2 1.8-3 4-3M10 10c2.2 0 4 1 4 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+        Equipe
+      </div>
+      <div class="sb-item" data-page="financial" onclick="navigate('financial')">
+        <span class="sb-icon"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 11V13M5 8V13M8 5.5V13M11 2.5V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        Financeiro
+      </div>
+      <div class="sb-item" data-page="reports" onclick="navigate('reports')">
+        <span class="sb-icon"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 3.5h11M2 7.5h8M2 11.5h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+        Relatórios
+      </div>
+      <div class="sb-item" data-page="notifications" onclick="navigate('notifications')">
+        <span class="sb-icon"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M7.5 1.5C5 1.5 3 3.5 3 6v4.5L1.5 12h12L12 10.5V6C12 3.5 10 1.5 7.5 1.5ZM6 12c0 .83.67 1.5 1.5 1.5S9 12.83 9 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        Notificações
+      </div>
+    </div>
+  </div>
+  <div class="sb-divider"></div>
+  <div class="sb-section">
+    <div class="sb-section-label">Utilitários</div>
+    <div class="sb-nav">
+      <div class="sb-item" data-page="publicpage" onclick="navigate('publicpage')">
+        <span class="sb-icon"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M5 7.5h5M7.5 5v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+        Página Pública
+      </div>
+      <div class="sb-item" data-page="settings" onclick="navigate('settings')">
+        <span class="sb-icon"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="2" stroke="currentColor" stroke-width="1.3"/><path d="M7.5 1v2M7.5 12v2M1 7.5h2M12 7.5h2M3 3l1.5 1.5M10.5 10.5L12 12M3 12l1.5-1.5M10.5 4.5L12 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+        Configurações
+      </div>
+    </div>
+  </div>
+  <div class="sb-footer">
+    <div class="sb-toggle">
+      <div class="sb-toggle-left">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1C3.7 1 1 3.7 1 7s2.7 6 6 6c3 0 5.5-2.2 5.95-5.1A5.5 5.5 0 0 1 9.3 8.3C7.7 8.3 6.4 7 6.4 5.4c0-1.4.9-2.7 2.2-3.2A6.1 6.1 0 0 0 7 1Z" stroke="rgba(186,186,186,0.5)" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <div class="sb-toggle-info"><div class="t">Modo Escuro</div><div class="s">Clique para alternar</div></div>
+      </div>
+      <div class="sw" id="darkToggle" onclick="this.classList.toggle('off')"></div>
+    </div>
+    <div class="sb-sair">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 2H3a1 1 0 00-1 1v8a1 1 0 001 1h2M9.5 4.5L12 7l-2.5 2.5M12 7H5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Sair da conta</span>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════════════════ MAIN ═══════════════════ -->
+<main class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="tb-left">
+      <div class="tb-greeting" id="tb-greeting">Carregando…</div>
+      <div class="tb-date" id="tb-date"></div>
+    </div>
+    <div class="tb-right">
+      <div class="tb-icon">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="6.5" cy="6.5" r="4.5" stroke="#BABABA" stroke-width="1.3"/><path d="M10 10L13 13" stroke="#BABABA" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </div>
+      <div class="tb-icon" onclick="navigate('notifications')">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M7.5 1.5C5 1.5 3 3.5 3 6v4.5L1.5 12h12L12 10.5V6C12 3.5 10 1.5 7.5 1.5ZM6 12c0 .83.67 1.5 1.5 1.5S9 12.83 9 12" stroke="#BABABA" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="bell-dot" id="bell-dot" style="display:none;"></span>
+      </div>
+      <button class="tb-criar" onclick="openModal('modal-appt')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        Criar
+      </button>
+      <div class="tb-ava"></div>
+    </div>
+  </div>
+
+  <!-- ══════ PAGE: DASHBOARD HOME ══════ -->
+  <div class="page-wrap active" id="page-home">
+    <div class="page-body">
+
+      <!-- Loading state skeleton (shows until data loads) -->
+      <div id="home-skeleton" style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+          <div class="skel" style="height:110px;"></div><div class="skel" style="height:110px;"></div>
+          <div class="skel" style="height:110px;"></div><div class="skel" style="height:110px;"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 320px;gap:16px;">
+          <div class="skel" style="height:280px;"></div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="skel" style="height:130px;"></div>
+            <div class="skel" style="flex:1;min-height:130px;"></div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;">
+          <div class="skel" style="height:200px;"></div>
+          <div class="skel" style="height:200px;"></div>
+        </div>
+      </div>
+
+      <!-- Actual content (hidden until loaded) -->
+      <div id="home-content" style="display:none;flex-direction:column;gap:20px;">
+
+        <!-- METRICS -->
+        <div class="metrics-row">
+          <div class="metric-card">
+            <div class="mc-icon ora"><svg width="13" height="13" viewBox="0 0 15 15" fill="none"><path d="M2 11V13M5 8V13M8 5.5V13M11 2.5V13" stroke="#FF6D29" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <div class="mc-val ora" id="m-revenue">—</div>
+            <div class="mc-label">Faturamento do Mês</div>
+            <div class="mc-trend up" id="m-revenue-trend"></div>
+          </div>
+          <div class="metric-card">
+            <div class="mc-icon"><svg width="13" height="13" viewBox="0 0 15 15" fill="none"><rect x="1.5" y="1.5" width="12" height="12" rx="2" stroke="rgba(186,186,186,0.7)" stroke-width="1.3"/><path d="M5 1.5v3M10 1.5v3M1.5 7.5h12" stroke="rgba(186,186,186,0.7)" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+            <div class="mc-val" id="m-today">—</div>
+            <div class="mc-label">Agendamentos Hoje</div>
+            <div class="mc-trend" id="m-today-trend"></div>
+          </div>
+          <div class="metric-card">
+            <div class="mc-icon"><svg width="13" height="13" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="5.5" r="3" stroke="rgba(186,186,186,0.7)" stroke-width="1.3"/><path d="M2 13.5c0-3 2.5-4 5.5-4s5.5 1 5.5 4" stroke="rgba(186,186,186,0.7)" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+            <div class="mc-val" id="m-clients">—</div>
+            <div class="mc-label">Clientes Ativos</div>
+            <div class="mc-trend" id="m-clients-trend"></div>
+          </div>
+          <div class="metric-card">
+            <div class="mc-icon"><svg width="13" height="13" viewBox="0 0 15 15" fill="none"><circle cx="5" cy="5" r="2.5" stroke="rgba(186,186,186,0.7)" stroke-width="1.3"/><circle cx="10" cy="5" r="2.5" stroke="rgba(186,186,186,0.7)" stroke-width="1.3"/></svg></div>
+            <div class="mc-val" id="m-team">—</div>
+            <div class="mc-label">Profissionais Ativos</div>
+            <div class="mc-trend" id="m-team-trend"></div>
+          </div>
+        </div>
+
+        <!-- AGENDA + STATUS ROW -->
+        <div style="display:grid;grid-template-columns:1fr 320px;gap:16px;">
+          <!-- Agenda -->
+          <div class="glass-card">
+            <div class="card-inner">
+              <div class="card-header">
+                <div class="card-title"><span class="card-dot"></span>Agenda de Hoje</div>
+                <div class="card-link" onclick="navigate('calendar')">Ver calendário →</div>
+              </div>
+              <div id="home-agenda-empty" class="empty-state" style="padding:30px 0;">
+                <div class="empty-icon-wrap"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="9" stroke="rgba(186,186,186,0.5)" stroke-width="1.3"/><path d="M11 6v5.5l3 3" stroke="rgba(186,186,186,0.5)" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+                <div class="empty-title">Nenhum agendamento hoje</div>
+                <div class="empty-sub">Crie o primeiro agendamento para começar.</div>
+                <button class="empty-cta" onclick="openModal('modal-appt')">
+                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+                  Criar Agendamento
+                </button>
+              </div>
+              <div id="home-agenda-list" style="display:none;"></div>
+            </div>
+          </div>
+
+          <!-- Right col -->
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <!-- Trial card -->
+            <div style="background:linear-gradient(135deg,rgba(255,109,41,0.12),rgba(69,48,39,0.5));border:1px solid rgba(255,109,41,0.25);border-radius:18px;padding:20px 22px;">
+              <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin-bottom:10px;display:flex;align-items:center;gap:6px;">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M5.5 1l1.1 3.3H10L7.2 6.2l1.1 3.3L5.5 7.7 2.7 9.5l1.1-3.3L1 4.3h3.4L5.5 1Z" fill="#FF6D29"/></svg>
+                Plano Atual
+              </div>
+              <div style="font-size:19px;font-weight:800;letter-spacing:-0.03em;margin-bottom:4px;" id="plan-name">Período de Teste</div>
+              <div style="font-size:12px;color:rgba(186,186,186,0.45);margin-bottom:14px;" id="plan-sub">14 dias gratuitos</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <div class="badge-active"><span class="plan-badge-dot"></span>Ativo</div>
+                <button class="btn-primary btn-sm">Upgrade →</button>
+              </div>
+            </div>
+            <!-- Alerts -->
+            <div class="glass-card" style="flex:1;">
+              <div class="card-inner">
+                <div class="card-header" style="margin-bottom:12px;"><div class="card-title"><span class="card-dot"></span>Alertas</div></div>
+                <div id="home-alerts-empty" class="empty-state" style="padding:20px 0;">
+                  <div class="empty-icon-wrap" style="width:44px;height:44px;"><svg width="16" height="16" viewBox="0 0 14 14" fill="none"><path d="M7 2L12.5 11.5H1.5L7 2Z" stroke="rgba(186,186,186,0.4)" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
+                  <div class="empty-title" style="font-size:13px;">Sem alertas</div>
+                  <div class="empty-sub" style="font-size:11px;">Tudo operando normalmente.</div>
+                </div>
+                <div id="home-alerts-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEXT APPOINTMENTS + BIRTHDAYS ROW -->
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;">
+          <div class="glass-card">
+            <div class="card-inner">
+              <div class="card-header"><div class="card-title"><span class="card-dot"></span>Próximos Agendamentos</div><div class="card-link" onclick="navigate('calendar')">Ver tudo →</div></div>
+              <div class="empty-state" style="padding:24px 0;">
+                <div class="empty-icon-wrap"><svg width="22" height="22" viewBox="0 0 15 15" fill="none"><rect x="1.5" y="1.5" width="12" height="12" rx="2" stroke="rgba(186,186,186,0.5)" stroke-width="1.3"/><path d="M5 1.5v3M10 1.5v3M1.5 7.5h12" stroke="rgba(186,186,186,0.5)" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+                <div class="empty-title">Sem agendamentos futuros</div>
+                <div class="empty-sub">Os próximos agendamentos aparecerão aqui.</div>
+              </div>
+            </div>
+          </div>
+          <div class="glass-card">
+            <div class="card-inner">
+              <div class="card-header"><div class="card-title"><span class="card-dot"></span>Aniversariantes Hoje</div><div class="card-link" onclick="navigate('birthdays')">Ver todos →</div></div>
+              <div class="empty-state" style="padding:24px 0;">
+                <div class="empty-icon-wrap"><svg width="22" height="22" viewBox="0 0 15 15" fill="none"><path d="M7.5 1.5l5.5 2.5v4c0 3.5-2.5 5.5-5.5 6C4.5 13.5 2 11.5 2 8V4L7.5 1.5Z" stroke="rgba(186,186,186,0.5)" stroke-width="1.3"/></svg></div>
+                <div class="empty-title">Nenhum aniversariante hoje</div>
+                <div class="empty-sub">Cadastre datas de nascimento nos clientes.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /home-content -->
+    </div>
+  </div><!-- /page-home -->
+
+  <!-- ══════ PAGE: CALENDAR ══════ -->
+  <div class="page-wrap" id="page-calendar">
+    <div class="page-body">
+      <div class="cal-topbar">
+        <div class="cal-nav">
+          <button class="cal-nav-btn" onclick="calPrev()">‹</button>
+          <div class="cal-month-label" id="cal-month-label">Maio 2025</div>
+          <button class="cal-nav-btn" onclick="calNext()">›</button>
+        </div>
+        <div class="cal-views">
+          <button class="cal-view-btn active" onclick="calView('month',this)">Mês</button>
+          <button class="cal-view-btn" onclick="calView('week',this)">Semana</button>
+          <button class="cal-view-btn" onclick="calView('day',this)">Dia</button>
+        </div>
+        <button class="btn-primary" onclick="openModal('modal-appt')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+          Novo Agendamento
+        </button>
+      </div>
+
+      <div id="cal-month-view">
+        <div class="cal-weekdays">
+          <div class="cal-weekday">Dom</div><div class="cal-weekday">Seg</div>
+          <div class="cal-weekday">Ter</div><div class="cal-weekday">Qua</div>
+          <div class="cal-weekday">Qui</div><div class="cal-weekday">Sex</div>
+          <div class="cal-weekday">Sáb</div>
+        </div>
+        <div class="cal-days" id="cal-days-grid"></div>
+      </div>
+
+      <div id="cal-week-view" style="display:none;">
+        <div style="overflow-x:auto;">
+          <div id="cal-week-header" style="display:grid;grid-template-columns:50px repeat(7,1fr);gap:2px;min-width:700px;margin-bottom:4px;"></div>
+          <div id="cal-week-grid" style="display:grid;grid-template-columns:50px repeat(7,1fr);gap:2px;min-width:700px;"></div>
+        </div>
+      </div>
+
+      <div id="cal-day-view" style="display:none;">
+        <div class="glass-card"><div class="card-inner">
+          <div class="card-header"><div class="card-title"><span class="card-dot"></span>Hoje</div></div>
+          <div class="empty-state"><div class="empty-icon-wrap"><svg width="22" height="22" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="5.5" stroke="rgba(186,186,186,0.4)" stroke-width="1.3"/><path d="M7.5 4v4l2.5 1.5" stroke="rgba(186,186,186,0.4)" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+          <div class="empty-title">Nenhum agendamento neste dia</div>
+          <button class="empty-cta" onclick="openModal('modal-appt')">+ Criar Agendamento</button></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ PAGE: CLIENTS ══════ -->
+  <div class="page-wrap" id="page-clients">
+    <div class="page-body">
+      <div class="toolbar">
+        <div class="search-bar">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.5" stroke="rgba(186,186,186,0.4)" stroke-width="1.3"/><path d="M10 10L13 13" stroke="rgba(186,186,186,0.4)" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <input class="search-input" id="client-search" placeholder="Buscar por nome, telefone ou e-mail…"/>
+        </div>
+        <button class="btn-ghost">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 2.5h10M3 6h6M5 9.5h2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Filtros
+        </button>
+        <button class="btn-primary" onclick="openModal('modal-client')">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+          Novo Cliente
+        </button>
+      </div>
+
+      <!-- Stats row -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+        <div class="glass-card"><div class="card-inner" style="padding:16px 18px;">
+          <div class="section-label" style="margin-bottom:4px;">Total</div>
+          <div style="font-size:26px;font-weight:800;letter-spacing:-0.04em;" id="stat-total-clients">—</div>
+        </div></div>
+        <div class="glass-card"><div class="card-inner" style="padding:16px 18px;">
+          <div class="section-label" style="margin-bottom:4px;">VIP</div>
+          <div style="font-size:26px;font-weight:800;letter-spacing:-0.04em;color:#FFD700;" id="stat-vip">—</div>
+        </div></div>
+        <div class="glass-card"><div class="card-inner" style="padding:16px 18px;">
+          <div class="section-label" style="margin-bottom:4px;">Novos este mês</div>
+          <div style="font-size:26px;font-weight:800;letter-spacing:-0.04em;color:var(--green);" id="stat-new-clients">—</div>
+        </div></div>
+        <div class="glass-card"><div class="card-inner" style="padding:16px 18px;">
+          <div class="section-label" style="margin-bottom:4px;">Ticket Médio</div>
+          <div style="font-size:26px;font-weight:800;letter-spacing:-0.04em;color:var(--orange);" id="stat-ticket">—</div>
+        </div></div>
+      </div>
+
+      <div class="glass-card">
+        <div class="card-inner">
+          <div id="clients-empty" class="empty-state">
+            <div class="empty-icon-wrap"><svg width="24" height="24" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="5.5" r="3" stroke="rgba(186,186,186,0.4)" stroke-width="1.3"/><path d="M2 13.5c0-3 2.5-4 5.5-4s5.5 1 5.5 4" stroke="rgba(186,186,186,0.4)" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+            <div class="empty-title">Nenhum cliente cadastrado</div>
+            <div class="empty-sub">Adicione o primeiro cliente para começar a usar o CRM.</div>
+            <button class="empty-cta" onclick="openModal('modal-client')">+ Adicionar Cliente</button>
+          </div>
+          <div id="clients-table-wrap" class="table-wrap" style="display:none;">
+            <table class="data-table">
+              <thead><tr>
+                <th>Cliente</th><th>Telefone</th><th>Tags</th>
+                <th>Última Visita</th><th>Total Gasto</th><th>Status</th><th></th>
+              </tr></thead>
+              <tbody id="clients-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ PAGE: BIRTHDAYS ══════ -->
+  <div class="page-wrap" id="page-birthdays">
+    <div class="page-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+        <!-- Today -->
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+            <div style="font-size:16px;font-weight:700;letter-spacing:-0.02em;">🎂 Aniversariantes de Hoje</div>
+            <div id="bday-today-count" style="background:var(--orange);color:#fff;font-size:11px;font-weight:700;padding:2px 9px;border-radius:100px;">0</div>
+          </div>
+          <div id="bday-today-empty" class="empty-state" style="padding:40px 20px;background:var(--glass);border:1px solid var(--border);border-radius:18px;">
+            <div class="empty-icon-wrap"><svg width="22" height="22" viewBox="0 0 15 15" fill="none"><path d="M7.5 1.5l5.5 2.5v4c0 3.5-2.5 5.5-5.5 6C4.5 13.5 2 11.5 2 8V4L7.5 1.5Z" stroke="rgba(186,186,186,0.4)" stroke-width="1.3"/></svg></div>
+            <div class="empty-title">Nenhum aniversariante hoje</div>
+            <div class="empty-sub">Cadastre datas de nascimento nos perfis dos clientes e equipe.</div>
+          </div>
+          <div id="bday-today-list" style="display:none;display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+        <!-- This month -->
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+            <div style="font-size:16px;font-weight:700;letter-spacing:-0.02em;">📅 Aniversariantes do Mês</div>
+            <div id="bday-month-count" style="background:rgba(255,255,255,0.1);color:rgba(186,186,186,0.7);font-size:11px;font-weight:700;padding:2px 9px;border-radius:100px;">0</div>
+          </div>
+          <div id="bday-month-empty" class="empty-state" style="padding:40px 20px;background:var(--glass);border:1px solid var(--border);border-radius:18px;">
+            <div class="empty-icon-wrap"><svg width="22" height="22" viewBox="0 0 15 15" fill="none"><rect x="1.5" y="1.5" width="12" height="12" rx="2" stroke="rgba(186,186,186,0.4)" stroke-width="1.3"/><path d="M5 1.5v3M10 1.5v3M1.5 7.5h12" stroke="rgba(186,186,186,0.4)" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+            <div class="empty-title">Nenhum aniversariante este mês</div>
+            <div class="empty-sub">Cadastre datas de nascimento para ver os aniversariantes do mês.</div>
+          </div>
+          <div id="bday-month-list" style="display:none;flex-direction:column;gap:10px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ PAGE: SERVICES ══════ -->
+  <div class="page-wrap" id="page-services">
+    <div class="page-body">
+      <div class="toolbar">
+        <div class="search-bar" style="max-width:360px;">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.5" stroke="rgba(186,186,186,0.4)" stroke-width="1.3"/><path d="M10 10L13 13" stroke="rgba(186,186,186,0.4)" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <input class="search-input" placeholder="Buscar serviços…"/>
+        </div>
+        <button class="btn-ghost"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 2.5h10M3 6h6M5 9.5h2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Categoria</button>
+        <button class="btn-primary" onclick="openModal('modal-service')">+ Novo Serviço</button>
+      </div>
+      <div id="services-empty" class="empty-state" style="padding:60px 20px;background:var(--glass);border:1px solid var(--border);border-radius:18px;">
+        <div class="empty-icon-wrap"><svg width="24" height="24" viewBox="0 0 15 15" fill="none"><path d="M5.5 9.5L3 12M9.5 9.5L12 12M5 7.5C3.5 6.5 3 5 3 3.5 3 2.5 3.5 1.5 4.5 1.5c1 0 2 1 3 1s2-1 3-1c1 0 1.5 1 1.5 2 0 1.5-.5 3-2 4" stroke="rgba(186,186,186,0.4)" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+        <div class="empty-title">Nenhum serviço cadastrado</div>
+        <div class="empty-sub">Crie os serviços do seu estabelecimento para começar a receber agendamentos.</div>
+        <button class="empty-cta" onclick="openModal('modal-service')">+ Criar Serviço</button>
+      </div>
+      <div id="services-grid" class="cards-grid" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- ══════ PAGE: TEAM ══════ -->
+  <div class="page-wrap" id="page-team">
+    <div class="page-body">
+      <div class="toolbar">
+        <div style="flex:1;"></div>
+        <button class="btn-ghost" onclick="openModal('modal-invite')">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Gerar Convite
+        </button>
+        <button class="btn-primary" onclick="openModal('modal-team-member')">+ Adicionar Membro</button>
+      </div>
+
+      <!-- Convites pendentes -->
+      <div class="glass-card" id="invites-section" style="display:none;">
+        <div class="card-inner">
+          <div class="card-header"><div class="card-title"><span class="card-dot"></span>Convites Enviados</div></div>
+          <table class="data-table">
+            <thead><tr><th>E-mail</th><th>Cargo</th><th>Enviado em</th><th>Expira em</th><th>Status</th><th></th></tr></thead>
+            <tbody id="invites-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="team-empty" class="empty-state" style="padding:60px 20px;background:var(--glass);border:1px solid var(--border);border-radius:18px;">
+        <div class="empty-icon-wrap"><svg width="24" height="24" viewBox="0 0 15 15" fill="none"><circle cx="5" cy="5" r="2.5" stroke="rgba(186,186,186,0.4)" stroke-width="1.3"/><circle cx="10" cy="5" r="2.5" stroke="rgba(186,186,186,0.4)" stroke-width="1.3"/></svg></div>
+        <div class="empty-title">Nenhum membro na equipe</div>
+        <div class="empty-sub">Adicione os profissionais do seu estabelecimento ou envie convites por e-mail.</div>
+        <button class="empty-cta" onclick="openModal('modal-team-member')">+ Adicionar Membro</button>
+      </div>
+      <div id="team-grid" class="cards-grid" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- ══════ PAGE: FINANCIAL ══════ -->
+  <div class="page-wrap" id="page-financial">
+    <div class="page-body">
+      <!-- Period filters -->
+      <div class="filter-pills">
+        <button class="filter-pill active">Esta semana</button>
+        <button class="filter-pill">Este mês</button>
+        <button class="filter-pill">Últimos 3 meses</button>
+        <button class="filter-pill">Este ano</button>
+        <button class="filter-pill">Personalizado</button>
+        <button class="btn-ghost btn-sm" style="margin-left:auto;">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M1.5 6h9M1.5 3h9M1.5 9h6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Exportar
+        </button>
+      </div>
+
+      <!-- Metrics -->
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;">
+        <div class="glass-card"><div class="card-inner" style="padding:16px 18px;"><div class="section-label" style="margin-bottom:6px;">Faturamento</div><div style="font-size:22px;font-weight:800;letter-spacing:-0.04em;color:var(--orange);">—</div><div style="font-size:10px;color:rgba(186,186,186,0.35);margin-top:3px;">Aguardando dados</div></div></div>
+        <div class="glass-card"><div class="card-inner" style="padding:16px 18px;"><div class="section-label" style="margin-bottom:6px;">Lucro Est.</div><div style="font-size:22px;font-weight:800;letter-spacing:-0.04em;color:var(--green);">—</div><div style="font-size:10px;color:rgba(186,186,186,0.35);margin-top:3px;">Aguardando dados</div></div></div>
+        <div class="glass-card"><div class="card-inner" style="padding:16px 18px;"><div class="section-label" style="margin-bottom:6px;">Ticket Médio</div><div style="font-size:22px;font-weight:800;letter-spacing:-0.04em;">—</div><div style="font-size:10px;color:rgba(186,186,186,0.35);margin-top:3px;">Aguardando dados</div></div></div>
+        <div class="glass-card"><div class="card-inner" style="padding:16px 18px;"><div class="section-label" style="margin-bottom:6px;">Inadimplência</div><div style="font-size:22px;font-weight:800;letter-spacing:-0.04em;color:var(--red);">—</div><div style="font-size:10px;color:rgba(186,186,186,0.35);margin-top:3px;">Aguardando dados</div></div></div>
+        <div class="glass-card"><div class="card-inner" style="padding:16px 18px;"><div class="section-label" style="margin-bottom:6px;">Cancelamentos</div><div style="font-size:22px;font-weight:800;letter-spacing:-0.04em;">—</div><div style="font-size:10px;color:rgba(186,186,186,0.35);margin-top:3px;">Aguardando dados</div></div></div>
+      </div>
+
+      <!-- Chart + Transactions -->
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;">
+        <div class="glass-card">
+          <div class="card-inner">
+            <div class="card-header"><div class="card-title"><span class="card-dot"></span>Faturamento por Período</div></div>
+            <div class="empty-state" style="padding:40px 0;">
+              <div class="empty-icon-wrap"><svg width="22" height="22" viewBox="0 0 15 15" fill="none"><path d="M2 11V13M5 8V13M8 5.5V13M11 2.5V13" stroke="rgba(186,186,186,0.4)" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+              <div class="empty-title">Sem dados de faturamento</div>
+              <div class="empty-sub">Inicie agendamentos para gerar dados financeiros.</div>
+            </div>
+          </div>
+        </div>
+        <div class="glass-card">
+          <div class="card-inner">
+            <div class="card-header"><div class="card-title"><span class="card-dot"></span>Transações Recentes</div></div>
+            <div class="empty-state" style="padding:30px 0;">
+              <div class="empty-icon-wrap"><svg width="20" height="20" viewBox="0 0 15 15" fill="none"><path d="M2 7.5h11M10 4.5l3 3-3 3" stroke="rgba(186,186,186,0.4)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="empty-title" style="font-size:13px;">Sem transações</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Integrations coming soon -->
+      <div class="glass-card">
+        <div class="card-inner">
+          <div class="card-header"><div class="card-title"><span class="card-dot"></span>Integrações de Pagamento</div><span style="font-size:11px;color:rgba(186,186,186,0.35);">Em breve</span></div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:14px 20px;display:flex;align-items:center;gap:10px;opacity:.5;">
+              <div style="width:28px;height:28px;background:rgba(100,160,255,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:var(--blue);">S</div>
+              <div><div style="font-size:13px;font-weight:600;">Stripe</div><div style="font-size:11px;color:rgba(186,186,186,0.4);">Cartão internacional</div></div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:14px 20px;display:flex;align-items:center;gap:10px;opacity:.5;">
+              <div style="width:28px;height:28px;background:rgba(76,175,125,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:var(--green);">MP</div>
+              <div><div style="font-size:13px;font-weight:600;">Mercado Pago</div><div style="font-size:11px;color:rgba(186,186,186,0.4);">Pix + Cartão</div></div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:14px 20px;display:flex;align-items:center;gap:10px;opacity:.5;">
+              <div style="width:28px;height:28px;background:rgba(255,109,41,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:var(--orange);">A</div>
+              <div><div style="font-size:13px;font-weight:600;">Asaas</div><div style="font-size:11px;color:rgba(186,186,186,0.4);">Pix + Boleto</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ PAGE: REPORTS ══════ -->
+  <div class="page-wrap" id="page-reports">
+    <div class="page-body">
+      <div class="filter-pills" style="margin-bottom:4px;">
+        <button class="filter-pill active">Este mês</button>
+        <button class="filter-pill">Últimos 3 meses</button>
+        <button class="filter-pill">Este ano</button>
+        <button class="btn-ghost btn-sm" style="margin-left:auto;">Exportar PDF</button>
+        <button class="btn-ghost btn-sm">Exportar Excel</button>
+      </div>
+      <div class="cards-grid">
+        <div class="glass-card" style="cursor:pointer;transition:border-color .2s,transform .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+          <div class="card-inner">
+            <div style="width:40px;height:40px;border-radius:12px;background:rgba(255,109,41,0.12);display:flex;align-items:center;justify-content:center;margin-bottom:14px;"><svg width="18" height="18" viewBox="0 0 15 15" fill="none"><path d="M2 11V13M5 8V13M8 5.5V13M11 2.5V13" stroke="#FF6D29" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <div style="font-size:15px;font-weight:700;margin-bottom:4px;">Faturamento</div>
+            <div style="font-size:12px;color:rgba(186,186,186,0.45);line-height:1.5;">Receita, ticket médio e comparativos mensais.</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;">
+              <span style="font-size:11px;color:rgba(186,186,186,0.3);">Sem dados</span>
+              <span style="font-size:11px;font-weight:700;color:var(--orange);">Abrir →</span>
+            </div>
+          </div>
+        </div>
+        <div class="glass-card" style="cursor:pointer;transition:transform .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+          <div class="card-inner">
+            <div style="width:40px;height:40px;border-radius:12px;background:rgba(76,175,125,0.12);display:flex;align-items:center;justify-content:center;margin-bottom:14px;"><svg width="18" height="18" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="5.5" r="3" stroke="#4CAF7D" stroke-width="1.3"/><path d="M2 13.5c0-3 2.5-4 5.5-4s5.5 1 5.5 4" stroke="#4CAF7D" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+            <div style="font-size:15px;font-weight:700;margin-bottom:4px;">Retenção de Clientes</div>
+            <div style="font-size:12px;color:rgba(186,186,186,0.45);line-height:1.5;">Taxa de retorno, clientes perdidos e reativação.</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;"><span style="font-size:11px;color:rgba(186,186,186,0.3);">Sem dados</span><span style="font-size:11px;font-weight:700;color:var(--orange);">Abrir →</span></div>
+          </div>
+        </div>
+        <div class="glass-card" style="cursor:pointer;transition:transform .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+          <div class="card-inner">
+            <div style="width:40px;height:40px;border-radius:12px;background:rgba(100,160,255,0.12);display:flex;align-items:center;justify-content:center;margin-bottom:14px;"><svg width="18" height="18" viewBox="0 0 15 15" fill="none"><path d="M5.5 9.5L3 12M9.5 9.5L12 12" stroke="#64A0FF" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="7.5" cy="8" rx="2.5" ry="1.5" stroke="#64A0FF" stroke-width="1.3"/></svg></div>
+            <div style="font-size:15px;font-weight:700;margin-bottom:4px;">Serviços Mais Vendidos</div>
+            <div style="font-size:12px;color:rgba(186,186,186,0.45);line-height:1.5;">Ranking por volume e receita gerada.</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;"><span style="font-size:11px;color:rgba(186,186,186,0.3);">Sem dados</span><span style="font-size:11px;font-weight:700;color:var(--orange);">Abrir →</span></div>
+          </div>
+        </div>
+        <div class="glass-card" style="cursor:pointer;transition:transform .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+          <div class="card-inner">
+            <div style="width:40px;height:40px;border-radius:12px;background:rgba(184,106,217,0.12);display:flex;align-items:center;justify-content:center;margin-bottom:14px;"><svg width="18" height="18" viewBox="0 0 15 15" fill="none"><circle cx="5" cy="5" r="2.5" stroke="#B86AD9" stroke-width="1.3"/><circle cx="10" cy="5" r="2.5" stroke="#B86AD9" stroke-width="1.3"/></svg></div>
+            <div style="font-size:15px;font-weight:700;margin-bottom:4px;">Performance da Equipe</div>
+            <div style="font-size:12px;color:rgba(186,186,186,0.45);line-height:1.5;">Produtividade e receita por profissional.</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;"><span style="font-size:11px;color:rgba(186,186,186,0.3);">Sem dados</span><span style="font-size:11px;font-weight:700;color:var(--orange);">Abrir →</span></div>
+          </div>
+        </div>
+        <div class="glass-card" style="cursor:pointer;transition:transform .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+          <div class="card-inner">
+            <div style="width:40px;height:40px;border-radius:12px;background:rgba(255,180,0,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:14px;"><svg width="18" height="18" viewBox="0 0 15 15" fill="none"><rect x="1.5" y="1.5" width="12" height="12" rx="2" stroke="#FFB400" stroke-width="1.3"/><path d="M5 1.5v3M10 1.5v3M1.5 7.5h12" stroke="#FFB400" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+            <div style="font-size:15px;font-weight:700;margin-bottom:4px;">Horários de Pico</div>
+            <div style="font-size:12px;color:rgba(186,186,186,0.45);line-height:1.5;">Distribuição de agendamentos por hora e dia.</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;"><span style="font-size:11px;color:rgba(186,186,186,0.3);">Sem dados</span><span style="font-size:11px;font-weight:700;color:var(--orange);">Abrir →</span></div>
+          </div>
+        </div>
+        <div class="glass-card" style="cursor:pointer;transition:transform .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+          <div class="card-inner">
+            <div style="width:40px;height:40px;border-radius:12px;background:rgba(224,87,87,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:14px;"><svg width="18" height="18" viewBox="0 0 15 15" fill="none"><path d="M3 3l9 9M12 3l-9 9" stroke="#E05757" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+            <div style="font-size:15px;font-weight:700;margin-bottom:4px;">Cancelamentos</div>
+            <div style="font-size:12px;color:rgba(186,186,186,0.45);line-height:1.5;">Motivos, horários críticos e impacto financeiro.</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;"><span style="font-size:11px;color:rgba(186,186,186,0.3);">Sem dados</span><span style="font-size:11px;font-weight:700;color:var(--orange);">Abrir →</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ PAGE: NOTIFICATIONS ══════ -->
+  <div class="page-wrap" id="page-notifications">
+    <div class="page-body">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+        <div class="filter-pills">
+          <button class="filter-pill active" onclick="filterNotifs('all',this)">Todas</button>
+          <button class="filter-pill" onclick="filterNotifs('unread',this)">Não lidas</button>
+          <button class="filter-pill" onclick="filterNotifs('appt',this)">Agendamentos</button>
+          <button class="filter-pill" onclick="filterNotifs('financial',this)">Financeiro</button>
+          <button class="filter-pill" onclick="filterNotifs('system',this)">Sistema</button>
+        </div>
+        <button class="btn-ghost btn-sm" id="mark-all-read" onclick="markAllRead()">Marcar tudo como lido</button>
+      </div>
+      <div id="notif-list">
+        <div class="empty-state" style="padding:60px 0;">
+          <div class="empty-icon-wrap"><svg width="24" height="24" viewBox="0 0 15 15" fill="none"><path d="M7.5 1.5C5 1.5 3 3.5 3 6v4.5L1.5 12h12L12 10.5V6C12 3.5 10 1.5 7.5 1.5ZM6 12c0 .83.67 1.5 1.5 1.5S9 12.83 9 12" stroke="rgba(186,186,186,0.4)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="empty-title">Sem notificações</div>
+          <div class="empty-sub">Notificações de agendamentos, alertas e mensagens do sistema aparecerão aqui.</div>
+          <div style="margin-top:16px;padding:14px 18px;background:var(--glass);border:1px solid var(--border);border-radius:14px;font-size:12px;color:rgba(186,186,186,0.45);text-align:left;max-width:340px;">
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(186,186,186,0.3);margin-bottom:10px;">Em breve</div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div>🔔 Push notifications em tempo real</div>
+              <div>📱 Notificações via WhatsApp</div>
+              <div>✉️ E-mail automático para clientes</div>
+              <div>⚡ WebSocket para atualizações ao vivo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ PAGE: SETTINGS ══════ -->
+  <div class="page-wrap" id="page-settings">
+    <div class="page-body">
+      <div class="settings-layout">
+        <!-- Settings Nav -->
+        <div>
+          <div class="settings-nav">
+            <div class="settings-nav-item active" onclick="settingsTab('general',this)">
+              <svg width="14" height="14" viewBox="0 0 15 15" fill="none"><rect x="1.5" y="1.5" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.3"/></svg>
+              Geral
+            </div>
+            <div class="settings-nav-item" onclick="settingsTab('hours',this)">
+              <svg width="14" height="14" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M7.5 4v4l2.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              Horários
+            </div>
+            <div class="settings-nav-item" onclick="settingsTab('booking',this)">
+              <svg width="14" height="14" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6" stroke="currentColor" stroke-width="1.3"/></svg>
+              Booking Page
+            </div>
+            <div class="settings-nav-item" onclick="settingsTab('notifcfg',this)">
+              <svg width="14" height="14" viewBox="0 0 15 15" fill="none"><path d="M7.5 1.5C5 1.5 3 3.5 3 6v4.5L1.5 12h12L12 10.5V6C12 3.5 10 1.5 7.5 1.5Z" stroke="currentColor" stroke-width="1.3"/></svg>
+              Notificações
+            </div>
+            <div class="settings-nav-item" onclick="settingsTab('security',this)">
+              <svg width="14" height="14" viewBox="0 0 15 15" fill="none"><path d="M7.5 1.5l5.5 2.5v4c0 3.5-2.5 5.5-5.5 6C4.5 13.5 2 11.5 2 8V4L7.5 1.5Z" stroke="currentColor" stroke-width="1.3"/></svg>
+              Segurança
+            </div>
+            <div class="settings-nav-item" onclick="settingsTab('plan',this)">
+              <svg width="14" height="14" viewBox="0 0 11 11" fill="none"><path d="M5.5 1l1.1 3.3H10L7.2 6.2l1.1 3.3L5.5 7.7 2.7 9.5l1.1-3.3L1 4.3h3.4L5.5 1Z" fill="currentColor"/></svg>
+              Plano
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Sections -->
+        <div>
+          <!-- GENERAL -->
+          <div class="settings-section active" id="settings-general">
+            <div class="settings-section-title">Informações Gerais</div>
+            <div class="settings-section-sub">Dados públicos do seu estabelecimento.</div>
+            <div class="glass-card"><div class="card-inner">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Nome do Estabelecimento</label>
+                  <input class="form-input" id="cfg-name" placeholder="Ex: Studio Monako" oninput="updatePreview()"/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Slug / URL</label>
+                  <input class="form-input" id="cfg-slug" placeholder="studio-monako"/>
+                  <div class="form-hint">monako.app/<span id="slug-preview">studio-monako</span></div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Descrição</label>
+                <textarea class="form-textarea" id="cfg-desc" placeholder="Descreva seu estabelecimento em poucas palavras…" oninput="updatePreview()"></textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Telefone</label>
+                  <input class="form-input" placeholder="(11) 99999-9999"/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">E-mail de Contato</label>
+                  <input class="form-input" type="email" placeholder="contato@studio.com"/>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Endereço</label>
+                <input class="form-input" placeholder="Rua, número, bairro, cidade – UF"/>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">CNPJ / CPF</label>
+                  <input class="form-input" placeholder="00.000.000/0001-00"/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Instagram</label>
+                  <input class="form-input" placeholder="@seuinstagram"/>
+                </div>
+              </div>
+              <div class="form-divider"></div>
+              <div class="form-group">
+                <label class="form-label">Logo PNG</label>
+                <div style="display:flex;align-items:center;gap:14px;">
+                  <div id="logo-preview" style="width:56px;height:56px;border-radius:14px;background:var(--orange);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#fff;flex-shrink:0;">M</div>
+                  <div>
+                    <button class="btn-ghost" onclick="document.getElementById('logo-input').click()">Fazer upload do logo</button>
+                    <input type="file" id="logo-input" accept="image/*" style="display:none;" onchange="handleLogoUpload(event)"/>
+                    <div class="form-hint" style="margin-top:6px;">PNG ou SVG. Recomendado 512×512px.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="form-submit">Salvar Alterações</button>
+              </div>
+            </div></div>
+          </div>
+
+          <!-- HOURS -->
+          <div class="settings-section" id="settings-hours">
+            <div class="settings-section-title">Horários de Funcionamento</div>
+            <div class="settings-section-sub">Defina os dias e horários de atendimento do estabelecimento.</div>
+            <div class="glass-card"><div class="card-inner">
+              <div class="hour-grid">
+                <div class="hour-day" id="hday-0"><div class="hour-day-name">Dom</div><div class="pill-toggle off hour-day-toggle" onclick="this.classList.toggle('off')"></div><input class="form-input" style="font-size:11px;padding:6px 8px;text-align:center;margin-bottom:4px;" value="—"/><input class="form-input" style="font-size:11px;padding:6px 8px;text-align:center;" value="—"/></div>
+                <div class="hour-day" id="hday-1"><div class="hour-day-name">Seg</div><div class="pill-toggle hour-day-toggle" onclick="this.classList.toggle('off')"></div><input class="form-input" style="font-size:11px;padding:6px 8px;text-align:center;margin-bottom:4px;" value="09:00"/><input class="form-input" style="font-size:11px;padding:6px 8px;text-align:center;" value="19:00"/></div>
+                <div class="hour-day" id="hday-2"><div class="hour-day-name">Ter</div><div class="pill-toggle hour-day-toggle" onclick="this.classList.toggle('off')"></div><input class="form-input" style="font-size:11px;padding:6px 8px;text-align:center;margin-bottom:4px;" value="09:00"/><input class="form-input" style="font-size:11px;padding:6px 8px;text-align:center;" value="19:00"/></div>
+                <div class="hour-day" id="hday-3"><div class="hour-day-name">Qua</div><div class="pill-toggle hour-day-toggle" onclick="this.classList.toggle('off')"></div><input class="form-input" style="font-size:11px;padding:6px 8px;text-align:center;margin-bottom:4px;" value="09:00"/><input class="form-input" style="font-size:11px;padding:6px 8px;text-align:center;" value="19:00"/></div>
+                <div class="hour-day" id="hday-4"><div class="hour-day-name">Qui</div><div class="pill-toggle hour-day-toggle" onclick="this.classList.toggle('off')"></div><input class="form-input" style="font-size:11px;padding:6px 8px;text-align:center;margin-bottom:4px;" value="09:00"/><input class="form-input" style="font-size:11px;padding:6px 8px;text-align:center;" value="19:00"/></div>
+                <div class="hour-day" id="hday-5"><div class="hour-day-name">Sex</div><div class="pill-toggle hour-day-toggle" onclick="this.classList.toggle('off')"></div><input class="form-input" style="font-size:11px;padding:6px 8px;text-align:center;margin-bottom:4px;" value="09:00"/><input class="form-input" style="font-size:11px;padding:6px 8px;text-align:center;" value="19:00"/></div>
+                <div class="hour-day" id="hday-6"><div class="hour-day-name">Sáb</div><div class="pill-toggle hour-day-toggle" onclick="this.classList.toggle('off')"></div><input class="form-input" style="font-size:11px;padding:6px 8px;text-align:center;margin-bottom:4px;" value="09:00"/><input class="form-input" style="font-size:11px;padding:6px 8px;text-align:center;" value="16:00"/></div>
+              </div>
+              <div class="form-divider"></div>
+              <div style="font-size:13px;font-weight:700;color:rgba(186,186,186,0.7);margin-bottom:14px;">Intervalo de Almoço</div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Início</label><input class="form-input" value="12:00"/></div>
+                <div class="form-group"><label class="form-label">Fim</label><input class="form-input" value="13:30"/></div>
+              </div>
+              <div class="form-actions"><button class="form-submit">Salvar Horários</button></div>
+            </div></div>
+          </div>
+
+          <!-- BOOKING PAGE -->
+          <div class="settings-section" id="settings-booking">
+            <div class="settings-section-title">Personalização da Booking Page</div>
+            <div class="settings-section-sub">Personalize a página pública onde seus clientes agendam.</div>
+            <div class="glass-card"><div class="card-inner">
+              <div class="form-group">
+                <label class="form-label">Cor Principal</label>
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <input type="color" value="#FF6D29" style="width:44px;height:36px;border-radius:9px;border:1px solid rgba(255,255,255,0.1);background:none;cursor:pointer;padding:2px;"/>
+                  <input class="form-input" value="#FF6D29" style="max-width:120px;"/>
+                  <span style="font-size:12px;color:rgba(186,186,186,0.4);">Cor usada nos botões da página pública</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Domínio Personalizado</label>
+                <input class="form-input" placeholder="agendamento.seudominio.com.br"/>
+                <div class="form-hint">Disponível no plano Premium. <span style="color:var(--orange);cursor:pointer;">Fazer upgrade →</span></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Título SEO</label>
+                <input class="form-input" placeholder="Studio Monako — Agende agora"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Descrição SEO</label>
+                <textarea class="form-textarea" placeholder="Agende seus serviços de beleza no Studio Monako…"></textarea>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-row-info"><div class="t">Exibir avaliações</div><div class="s">Mostrar estrelas e depoimentos na página</div></div>
+                <div class="pill-toggle" onclick="this.classList.toggle('off')"></div>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-row-info"><div class="t">Permitir agendamento sem login</div><div class="s">Clientes podem agendar sem criar conta</div></div>
+                <div class="pill-toggle" onclick="this.classList.toggle('off')"></div>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-row-info"><div class="t">Confirmação manual</div><div class="s">Agendamentos precisam de aprovação</div></div>
+                <div class="pill-toggle off" onclick="this.classList.toggle('off')"></div>
+              </div>
+              <div class="form-divider"></div>
+              <div class="form-actions"><button class="form-submit">Salvar</button></div>
+            </div></div>
+          </div>
+
+          <!-- NOTIFICATIONS CFG -->
+          <div class="settings-section" id="settings-notifcfg">
+            <div class="settings-section-title">Configurações de Notificações</div>
+            <div class="settings-section-sub">Defina quais notificações são enviadas e para onde.</div>
+            <div class="glass-card"><div class="card-inner">
+              <div style="font-size:13px;font-weight:700;color:rgba(186,186,186,0.7);margin-bottom:14px;">E-mail</div>
+              <div class="toggle-row"><div class="toggle-row-info"><div class="t">Novo agendamento</div><div class="s">Receber e-mail quando houver novo agendamento</div></div><div class="pill-toggle" onclick="this.classList.toggle('off')"></div></div>
+              <div class="toggle-row"><div class="toggle-row-info"><div class="t">Cancelamento</div><div class="s">Receber e-mail quando um agendamento for cancelado</div></div><div class="pill-toggle" onclick="this.classList.toggle('off')"></div></div>
+              <div class="toggle-row"><div class="toggle-row-info"><div class="t">Lembrete diário</div><div class="s">Resumo dos agendamentos do dia às 8h</div></div><div class="pill-toggle off" onclick="this.classList.toggle('off')"></div></div>
+              <div class="form-divider"></div>
+              <div style="font-size:13px;font-weight:700;color:rgba(186,186,186,0.7);margin-bottom:14px;">WhatsApp <span style="font-size:11px;font-weight:400;color:rgba(186,186,186,0.35);margin-left:6px;">Em breve</span></div>
+              <div class="toggle-row" style="opacity:.45;"><div class="toggle-row-info"><div class="t">Confirmação automática</div><div class="s">Enviar confirmação ao cliente via WhatsApp</div></div><div class="pill-toggle off"></div></div>
+              <div class="toggle-row" style="opacity:.45;"><div class="toggle-row-info"><div class="t">Lembrete 24h antes</div><div class="s">Lembrar cliente 1 dia antes do agendamento</div></div><div class="pill-toggle off"></div></div>
+              <div class="form-divider"></div>
+              <div class="form-actions"><button class="form-submit">Salvar</button></div>
+            </div></div>
+          </div>
+
+          <!-- SECURITY -->
+          <div class="settings-section" id="settings-security">
+            <div class="settings-section-title">Segurança da Conta</div>
+            <div class="settings-section-sub">Gerencie senha, sessões ativas e autenticação de dois fatores.</div>
+            <div class="glass-card" style="margin-bottom:14px;"><div class="card-inner">
+              <div style="font-size:14px;font-weight:700;margin-bottom:16px;">Alterar Senha</div>
+              <div class="form-group"><label class="form-label">Senha Atual</label><input class="form-input" type="password" placeholder="••••••••"/></div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Nova Senha</label><input class="form-input" type="password" placeholder="••••••••"/></div>
+                <div class="form-group"><label class="form-label">Confirmar Nova Senha</label><input class="form-input" type="password" placeholder="••••••••"/></div>
+              </div>
+              <div class="form-actions"><button class="form-submit">Atualizar Senha</button></div>
+            </div></div>
+            <div class="glass-card" style="margin-bottom:14px;"><div class="card-inner">
+              <div style="font-size:14px;font-weight:700;margin-bottom:16px;">Autenticação de Dois Fatores</div>
+              <div class="toggle-row"><div class="toggle-row-info"><div class="t">Ativar 2FA</div><div class="s">Usar app autenticador (Google Authenticator, Authy)</div></div><div class="pill-toggle off" onclick="this.classList.toggle('off')"></div></div>
+            </div></div>
+            <div class="glass-card"><div class="card-inner">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;"><div style="font-size:14px;font-weight:700;">Sessões Ativas</div><button class="btn-ghost btn-sm" style="color:var(--red);border-color:rgba(224,87,87,0.3);">Encerrar todas</button></div>
+              <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;">
+                <svg width="18" height="18" viewBox="0 0 15 15" fill="none"><rect x="2" y="2" width="11" height="11" rx="2" stroke="rgba(186,186,186,0.5)" stroke-width="1.3"/></svg>
+                <div><div style="font-size:13px;font-weight:600;">Este dispositivo</div><div style="font-size:11px;color:rgba(186,186,186,0.4);">Sessão atual • Agora</div></div>
+                <div class="badge-active" style="margin-left:auto;">Ativa</div>
+              </div>
+            </div></div>
+          </div>
+
+          <!-- PLAN -->
+          <div class="settings-section" id="settings-plan">
+            <div class="settings-section-title">Plano e Assinatura</div>
+            <div class="settings-section-sub">Gerencie seu plano, pagamentos e invoices.</div>
+            <div class="plan-card">
+              <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin-bottom:10px;">Plano Atual</div>
+              <div class="plan-name">Período de Teste</div>
+              <div style="font-size:13px;color:rgba(186,186,186,0.5);margin-bottom:14px;">14 dias gratuitos — Todos os recursos disponíveis</div>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="plan-badge"><span class="plan-badge-dot"></span>Ativo</div>
+                <div style="font-size:12px;color:rgba(186,186,186,0.4);">Expira em 14 dias</div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
+              <div class="glass-card" style="cursor:pointer;transition:border-color .2s;border-color:rgba(255,109,41,0.2);" onmouseover="this.style.borderColor='rgba(255,109,41,0.5)'" onmouseout="this.style.borderColor='rgba(255,109,41,0.2)'">
+                <div class="card-inner" style="padding:20px;">
+                  <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--orange);margin-bottom:8px;">Pro</div>
+                  <div style="font-size:28px;font-weight:800;letter-spacing:-0.04em;">R$79<span style="font-size:14px;font-weight:400;color:rgba(186,186,186,0.5);">/mês</span></div>
+                  <div style="margin:14px 0;display:flex;flex-direction:column;gap:6px;font-size:12px;color:rgba(186,186,186,0.6);">
+                    <div>✓ Agendamentos ilimitados</div>
+                    <div>✓ Até 5 profissionais</div>
+                    <div>✓ WhatsApp automático</div>
+                    <div>✓ Relatórios avançados</div>
+                  </div>
+                  <button class="btn-primary" style="width:100%;justify-content:center;">Escolher Pro</button>
+                </div>
+              </div>
+              <div class="glass-card" style="cursor:pointer;transition:border-color .2s;border:1px solid rgba(255,109,41,0.35);background:rgba(255,109,41,0.04);" onmouseover="this.style.borderColor='rgba(255,109,41,0.6)'" onmouseout="this.style.borderColor='rgba(255,109,41,0.35)'">
+                <div class="card-inner" style="padding:20px;">
+                  <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--orange);margin-bottom:8px;">Premium ⭐</div>
+                  <div style="font-size:28px;font-weight:800;letter-spacing:-0.04em;">R$149<span style="font-size:14px;font-weight:400;color:rgba(186,186,186,0.5);">/mês</span></div>
+                  <div style="margin:14px 0;display:flex;flex-direction:column;gap:6px;font-size:12px;color:rgba(186,186,186,0.6);">
+                    <div>✓ Tudo do Pro</div>
+                    <div>✓ Profissionais ilimitados</div>
+                    <div>✓ Domínio personalizado</div>
+                    <div>✓ White-label completo</div>
+                  </div>
+                  <button class="form-submit" style="width:100%;justify-content:center;">Escolher Premium</button>
+                </div>
+              </div>
+            </div>
+            <div class="glass-card"><div class="card-inner">
+              <div style="font-size:14px;font-weight:700;margin-bottom:16px;">Histórico de Invoices</div>
+              <div class="empty-state" style="padding:20px 0;">
+                <div class="empty-title" style="font-size:13px;">Nenhum invoice ainda</div>
+                <div class="empty-sub" style="font-size:11px;">Invoices aparecerão após o início da assinatura.</div>
+              </div>
+            </div></div>
+          </div>
+
+        </div><!-- /settings sections -->
+      </div>
+    </div>
+  </div><!-- /page-settings -->
+
+  <!-- ══════ PAGE: PUBLIC PAGE ══════ -->
+  <div class="page-wrap" id="page-publicpage">
+    <div class="page-body">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+        <div>
+          <div style="font-size:18px;font-weight:800;letter-spacing:-0.03em;">Página Pública</div>
+          <div style="font-size:12px;color:rgba(186,186,186,0.4);margin-top:3px;">URL: <span id="pub-url" style="color:var(--orange);">monako.app/studio-monako</span></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-ghost" onclick="window.open('https://monako.app','_blank')">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M5 2H2a1 1 0 00-1 1v7a1 1 0 001 1h7a1 1 0 001-1V8M8 1h3v3M11 1L5.5 6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Ver página
+          </button>
+          <button class="btn-ghost">Copiar link</button>
+          <button class="form-submit">Publicar</button>
+        </div>
+      </div>
+
+      <div class="pub-editor">
+        <!-- Editor -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="glass-card"><div class="card-inner">
+            <div style="font-size:14px;font-weight:700;margin-bottom:16px;">Identidade Visual</div>
+            <div class="form-group">
+              <label class="form-label">Nome do Estabelecimento</label>
+              <input class="form-input" id="pub-name" placeholder="Studio Monako" oninput="updatePubPreview()"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Slogan / Descrição curta</label>
+              <input class="form-input" id="pub-desc" placeholder="Beleza que transforma" oninput="updatePubPreview()"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Cor Principal</label>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <input type="color" id="pub-color" value="#FF6D29" style="width:44px;height:36px;border-radius:9px;border:1px solid rgba(255,255,255,0.1);background:none;cursor:pointer;padding:2px;" oninput="updatePubPreview()"/>
+                <input class="form-input" id="pub-color-hex" value="#FF6D29" style="max-width:110px;" oninput="document.getElementById('pub-color').value=this.value;updatePubPreview()"/>
+              </div>
+            </div>
+          </div></div>
+
+          <div class="glass-card"><div class="card-inner">
+            <div style="font-size:14px;font-weight:700;margin-bottom:16px;">Conteúdo</div>
+            <div class="toggle-row"><div class="toggle-row-info"><div class="t">Exibir lista de serviços</div><div class="s">Mostra serviços na página pública</div></div><div class="pill-toggle" onclick="this.classList.toggle('off')"></div></div>
+            <div class="toggle-row"><div class="toggle-row-info"><div class="t">Exibir equipe</div><div class="s">Mostra profissionais disponíveis</div></div><div class="pill-toggle" onclick="this.classList.toggle('off')"></div></div>
+            <div class="toggle-row"><div class="toggle-row-info"><div class="t">Exibir galeria de fotos</div><div class="s">Mostra imagens do estabelecimento</div></div><div class="pill-toggle off" onclick="this.classList.toggle('off')"></div></div>
+            <div class="toggle-row"><div class="toggle-row-info"><div class="t">Links sociais</div><div class="s">Instagram, WhatsApp e outros</div></div><div class="pill-toggle off" onclick="this.classList.toggle('off')"></div></div>
+          </div></div>
+
+          <div class="glass-card"><div class="card-inner">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+              <div style="font-size:14px;font-weight:700;">Domínio Personalizado</div>
+              <span style="background:rgba(255,109,41,0.1);border:1px solid rgba(255,109,41,0.2);color:var(--orange);font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;">Premium</span>
+            </div>
+            <div style="font-size:12px;color:rgba(186,186,186,0.4);margin-bottom:14px;">Disponível no plano Premium</div>
+            <input class="form-input" placeholder="agendamento.seudominio.com.br" disabled style="opacity:.45;cursor:not-allowed;"/>
+            <div class="form-hint">Faça upgrade para usar domínio próprio.</div>
+          </div></div>
+        </div>
+
+        <!-- Preview -->
+        <div class="pub-preview">
+          <div class="pub-preview-bar">
+            <div class="pub-preview-dot" style="background:#E05757;"></div>
+            <div class="pub-preview-dot" style="background:#FFB400;margin:0 4px;"></div>
+            <div class="pub-preview-dot" style="background:var(--green);"></div>
+            <div class="pub-preview-url" id="pub-preview-url">monako.app/studio-monako</div>
+            <div class="pub-view-toggle">
+              <button class="pub-view-btn active" onclick="pubView('desktop',this)">Desktop</button>
+              <button class="pub-view-btn" onclick="pubView('mobile',this)">Mobile</button>
+            </div>
+          </div>
+          <div class="pub-preview-body" id="pub-preview-body">
+            <div class="pub-preview-hero">
+              <div style="text-align:center;">
+                <div id="prev-logo" class="pub-preview-logo">M</div>
+              </div>
+            </div>
+            <div id="prev-name" class="pub-preview-name">Studio Monako</div>
+            <div id="prev-desc" class="pub-preview-desc">Beleza que transforma</div>
+            <div style="display:flex;gap:8px;margin-bottom:14px;justify-content:center;flex-wrap:wrap;">
+              <span class="tag">Cabelo</span><span class="tag">Unhas</span><span class="tag">Estética</span>
+            </div>
+            <button id="prev-btn" class="pub-preview-btn">Agendar Agora</button>
+            <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.06);">
+              <div style="font-size:11px;color:rgba(186,186,186,0.3);text-align:center;margin-bottom:10px;">Serviços</div>
+              <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px 14px;margin-bottom:6px;font-size:12px;color:rgba(186,186,186,0.5);">Adicione serviços para exibi-los aqui</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /page-publicpage -->
+
+</main><!-- /main -->
+</div><!-- /shell -->
+
+<!-- ══════════════════════════════════════
+  MODALS
+══════════════════════════════════════ -->
+
+<!-- MODAL: NEW APPOINTMENT -->
+<div class="modal-overlay" id="modal-appt">
+  <div class="modal modal-lg">
+    <button class="modal-close" onclick="closeModal('modal-appt')">×</button>
+    <div class="modal-title">Novo Agendamento</div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Cliente</label>
+        <select class="form-select"><option value="">Selecionar cliente…</option></select>
+      </div>
+      <div class="form-group"><label class="form-label">Profissional</label>
+        <select class="form-select"><option value="">Selecionar profissional…</option></select>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Serviço</label>
+      <select class="form-select"><option value="">Selecionar serviço…</option></select>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Data</label><input class="form-input" type="date"/></div>
+      <div class="form-group"><label class="form-label">Horário</label><input class="form-input" type="time"/></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Duração</label>
+        <select class="form-select"><option>30 min</option><option>45 min</option><option selected>60 min</option><option>90 min</option><option>120 min</option><option>150 min</option></select>
+      </div>
+      <div class="form-group"><label class="form-label">Status</label>
+        <select class="form-select"><option>Pendente</option><option selected>Confirmado</option><option>Bloqueado</option></select>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Observações</label><textarea class="form-textarea" placeholder="Preferências, alergias, observações internas…"></textarea></div>
+    <div class="form-divider"></div>
+    <div class="form-actions">
+      <button class="form-submit">Criar Agendamento</button>
+      <button class="form-cancel" onclick="closeModal('modal-appt')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: NEW CLIENT -->
+<div class="modal-overlay" id="modal-client">
+  <div class="modal modal-lg">
+    <button class="modal-close" onclick="closeModal('modal-client')">×</button>
+    <div class="modal-title">Novo Cliente</div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Nome Completo *</label><input class="form-input" placeholder="Ana Clara Ferreira"/></div>
+      <div class="form-group"><label class="form-label">Data de Nascimento</label><input class="form-input" type="date"/></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Telefone / WhatsApp</label><input class="form-input" placeholder="(11) 99999-9999"/></div>
+      <div class="form-group"><label class="form-label">E-mail</label><input class="form-input" type="email" placeholder="ana@email.com"/></div>
+    </div>
+    <div class="form-group"><label class="form-label">Endereço</label><input class="form-input" placeholder="Rua, número, bairro"/></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Profissional Favorito</label>
+        <select class="form-select"><option value="">Sem preferência</option></select>
+      </div>
+      <div class="form-group"><label class="form-label">Tags</label>
+        <select class="form-select" multiple><option>VIP</option><option>Recorrente</option><option>Novo</option><option>Inadimplente</option></select>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Observações Internas</label><textarea class="form-textarea" placeholder="Alergias, preferências, histórico relevante…"></textarea></div>
+    <div class="form-divider"></div>
+    <div class="form-actions">
+      <button class="form-submit">Salvar Cliente</button>
+      <button class="form-cancel" onclick="closeModal('modal-client')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: NEW SERVICE -->
+<div class="modal-overlay" id="modal-service">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-service')">×</button>
+    <div class="modal-title">Novo Serviço</div>
+    <div class="form-group"><label class="form-label">Nome do Serviço *</label><input class="form-input" placeholder="Corte Feminino"/></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Categoria</label>
+        <select class="form-select"><option>Cabelo</option><option>Unhas</option><option>Estética</option><option>Barbearia</option><option>Tratamento</option><option>Outro</option></select>
+      </div>
+      <div class="form-group"><label class="form-label">Cor Identificadora</label>
+        <input type="color" value="#FF6D29" style="width:100%;height:42px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:none;cursor:pointer;padding:3px;"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Duração</label>
+        <select class="form-select"><option>30 min</option><option>45 min</option><option selected>60 min</option><option>90 min</option><option>120 min</option><option>150 min</option><option>180 min</option></select>
+      </div>
+      <div class="form-group"><label class="form-label">Buffer pós-atendimento</label>
+        <select class="form-select"><option>Sem buffer</option><option>10 min</option><option selected>15 min</option><option>20 min</option><option>30 min</option></select>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Preço (R$)</label><input class="form-input" type="number" placeholder="80.00"/></div>
+    <div class="form-group"><label class="form-label">Descrição</label><textarea class="form-textarea" placeholder="Descrição que aparece na página pública…"></textarea></div>
+    <div class="form-divider"></div>
+    <div class="form-actions">
+      <button class="form-submit">Criar Serviço</button>
+      <button class="form-cancel" onclick="closeModal('modal-service')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: NEW TEAM MEMBER -->
+<div class="modal-overlay" id="modal-team-member">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-team-member')">×</button>
+    <div class="modal-title">Adicionar Membro</div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Nome Completo *</label><input class="form-input" placeholder="Ana Lima"/></div>
+      <div class="form-group"><label class="form-label">Cargo / Especialidade</label><input class="form-input" placeholder="Cabeleireira Sênior"/></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">E-mail *</label><input class="form-input" type="email" placeholder="ana@studio.com"/></div>
+      <div class="form-group"><label class="form-label">Telefone</label><input class="form-input" placeholder="(11) 99999-9999"/></div>
+    </div>
+    <div class="form-group"><label class="form-label">Permissão</label>
+      <select class="form-select">
+        <option>Profissional — Acessa agenda própria</option>
+        <option>Gerente — Acessa tudo exceto financeiro</option>
+        <option>Administrador — Acesso total</option>
+      </select>
+    </div>
+    <div class="form-group"><label class="form-label">Serviços que realiza</label>
+      <select class="form-select" multiple><option>Corte</option><option>Coloração</option><option>Escova</option><option>Manicure</option><option>Pedicure</option></select>
+    </div>
+    <div class="form-divider"></div>
+    <div class="form-actions">
+      <button class="form-submit">Adicionar Membro</button>
+      <button class="form-cancel" onclick="closeModal('modal-team-member')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: INVITE -->
+<div class="modal-overlay" id="modal-invite">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-invite')">×</button>
+    <div class="modal-title">Gerar Convite</div>
+    <div style="font-size:13px;color:rgba(186,186,186,0.5);margin-bottom:20px;line-height:1.5;">O profissional receberá um link único para criar a conta e já entrar no estabelecimento com a permissão definida.</div>
+    <div class="form-group"><label class="form-label">E-mail do Profissional *</label><input class="form-input" type="email" placeholder="profissional@email.com"/></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Permissão</label>
+        <select class="form-select">
+          <option>Profissional</option>
+          <option>Gerente</option>
+          <option>Administrador</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Expiração</label>
+        <select class="form-select">
+          <option>24 horas</option>
+          <option selected>7 dias</option>
+          <option>30 dias</option>
+        </select>
+      </div>
+    </div>
+    <div id="invite-link-wrap" style="display:none;background:rgba(76,175,125,0.06);border:1px solid rgba(76,175,125,0.2);border-radius:12px;padding:14px 16px;margin-top:4px;">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--green);margin-bottom:8px;">Link Gerado</div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <input id="invite-link-val" class="form-input" readonly style="font-size:11px;cursor:text;" value=""/>
+        <button class="btn-ghost btn-sm" onclick="copyInviteLink()">Copiar</button>
+      </div>
+    </div>
+    <div class="form-divider"></div>
+    <div class="form-actions">
+      <button class="form-submit" onclick="generateInvite()">Gerar Link de Convite</button>
+      <button class="form-cancel" onclick="closeModal('modal-invite')">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE-OVER: CLIENT DETAIL -->
+<div class="slideover-overlay" id="so-overlay" onclick="closeSlideover()"></div>
+<div class="slideover" id="slideover-client">
+  <div class="slideover-header">
+    <div>
+      <div style="font-size:18px;font-weight:800;letter-spacing:-0.03em;" id="so-client-name">Cliente</div>
+      <div style="font-size:12px;color:rgba(186,186,186,0.4);margin-top:3px;" id="so-client-meta"></div>
+    </div>
+    <button class="slideover-close" onclick="closeSlideover()">×</button>
+  </div>
+  <div class="slideover-body">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;">
+      <div style="background:var(--glass);border:1px solid var(--border);border-radius:12px;padding:14px;"><div style="font-size:10px;color:rgba(186,186,186,0.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;">Total Gasto</div><div style="font-size:20px;font-weight:800;letter-spacing:-0.03em;color:var(--green);" id="so-total">—</div></div>
+      <div style="background:var(--glass);border:1px solid var(--border);border-radius:12px;padding:14px;"><div style="font-size:10px;color:rgba(186,186,186,0.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;">Visitas</div><div style="font-size:20px;font-weight:800;letter-spacing:-0.03em;" id="so-visits">—</div></div>
+    </div>
+    <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(186,186,186,0.3);margin-bottom:12px;">Histórico de Atendimentos</div>
+    <div id="so-history" class="empty-state" style="padding:20px 0;">
+      <div class="empty-title" style="font-size:13px;">Sem histórico</div>
+      <div class="empty-sub" style="font-size:11px;">Atendimentos realizados aparecerão aqui.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════
+   INIT
+══════════════════════════════════ */
+(function init() {
+  // Greeting
+  const h = new Date().getHours();
+  const g = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+  document.getElementById('tb-greeting').textContent = `${g}, Studio Monako 👋`;
+  const d = new Date();
+  const wk = ['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+  const mo = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  document.getElementById('tb-date').textContent = `${wk[d.getDay()]}, ${d.getDate()} de ${mo[d.getMonth()]} de ${d.getFullYear()}`;
+
+  // Simulate loading → empty state
+  setTimeout(() => {
+    document.getElementById('home-skeleton').style.display = 'none';
+    const c = document.getElementById('home-content');
+    c.style.display = 'flex';
+    c.style.flexDirection = 'column';
+    c.style.gap = '20px';
+    // Set empty metric values (would come from API)
+    document.getElementById('m-revenue').textContent = '—';
+    document.getElementById('m-today').textContent = '—';
+    document.getElementById('m-clients').textContent = '—';
+    document.getElementById('m-team').textContent = '—';
+    document.getElementById('m-revenue-trend').textContent = 'Aguardando dados';
+    document.getElementById('m-revenue-trend').className = 'mc-trend';
+    document.getElementById('m-today-trend').textContent = 'Aguardando dados';
+    document.getElementById('m-clients-trend').textContent = 'Aguardando dados';
+    document.getElementById('m-team-trend').textContent = 'Aguardando dados';
+    // Stats
+    ['stat-total-clients','stat-vip','stat-new-clients','stat-ticket'].forEach(id => {
+      const el = document.getElementById(id);
+      if(el) el.textContent = '—';
+    });
+  }, 800);
+
+  try { buildCalendar(); } catch(e) { console.warn('buildCalendar init error:', e); }
+})();
+
+/* ══════════════════════════════════
+   NAVIGATION
+══════════════════════════════════ */
+function navigate(page) {
+  // Update sidebar active state
+  document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+  const sb = document.querySelector(`.sb-item[data-page="${page}"]`);
+  if(sb) sb.classList.add('active');
+  // Switch page
+  document.querySelectorAll('.page-wrap').forEach(p => p.classList.remove('active'));
+  const pw = document.getElementById('page-' + page);
+  if(pw) { pw.classList.add('active'); pw.scrollTop = 0; }
+  // Page-specific init
+  if(page === 'calendar') { try { buildCalendar(); } catch(e){} }
+}
+// Navigation handled via inline onclick on each .sb-item
+
+/* ══════════════════════════════════
+   MODALS
+══════════════════════════════════ */
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+// Close on overlay click
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if(e.target === o) closeModal(o.id); });
+});
+// Close on Esc
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(o => closeModal(o.id));
+    closeSlideover();
+  }
+});
+
+/* ══════════════════════════════════
+   SLIDE-OVER
+══════════════════════════════════ */
+function openSlideover(name, meta, total, visits) {
+  document.getElementById('so-overlay').classList.add('open');
+  const so = document.getElementById('slideover-client');
+  so.classList.add('open');
+  so.style.display = 'flex';
+  document.getElementById('so-client-name').textContent = name || 'Cliente';
+  document.getElementById('so-client-meta').textContent = meta || '';
+  document.getElementById('so-total').textContent = total || '—';
+  document.getElementById('so-visits').textContent = visits || '—';
+}
+function closeSlideover() {
+  document.getElementById('so-overlay').classList.remove('open');
+  const so = document.getElementById('slideover-client');
+  so.classList.remove('open');
+  setTimeout(() => { if(!so.classList.contains('open')) so.style.display = 'none'; }, 300);
+}
+
+/* ══════════════════════════════════
+   FILTER PILLS
+══════════════════════════════════ */
+document.querySelectorAll('.filter-pills .filter-pill').forEach(b => {
+  b.addEventListener('click', () => {
+    b.closest('.filter-pills').querySelectorAll('.filter-pill').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+  });
+});
+
+/* ══════════════════════════════════
+   NOTIFICATIONS
+══════════════════════════════════ */
+function filterNotifs(type, btn) {
+  document.querySelectorAll('#page-notifications .filter-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function markAllRead() {
+  document.querySelectorAll('.notif-unread-dot').forEach(d => d.remove());
+  document.querySelectorAll('.notif-item.unread').forEach(i => i.classList.remove('unread'));
+}
+
+/* ══════════════════════════════════
+   SETTINGS TABS
+══════════════════════════════════ */
+function settingsTab(id, el) {
+  document.querySelectorAll('.settings-nav-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.settings-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('settings-' + id).classList.add('active');
+}
+
+/* ══════════════════════════════════
+   PUBLIC PAGE PREVIEW
+══════════════════════════════════ */
+function updatePubPreview() {
+  const name = document.getElementById('pub-name').value || 'Studio Monako';
+  const desc = document.getElementById('pub-desc').value || 'Beleza que transforma';
+  const color = document.getElementById('pub-color').value || '#FF6D29';
+  const slug = name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'') || 'studio-monako';
+
+  document.getElementById('prev-name').textContent = name;
+  document.getElementById('prev-desc').textContent = desc;
+  document.getElementById('prev-logo').textContent = name[0]?.toUpperCase() || 'M';
+  document.getElementById('prev-logo').style.background = color;
+  document.getElementById('prev-btn').style.background = color;
+  document.getElementById('pub-preview-url').textContent = `monako.app/${slug}`;
+  document.getElementById('pub-url').textContent = `monako.app/${slug}`;
+  document.getElementById('pub-color-hex').value = color;
+}
+function pubView(v, btn) {
+  document.querySelectorAll('.pub-view-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const body = document.getElementById('pub-preview-body');
+  body.style.maxWidth = v === 'mobile' ? '375px' : '100%';
+  body.style.margin = v === 'mobile' ? '0 auto' : '';
+}
+
+/* ══════════════════════════════════
+   SETTINGS GENERAL PREVIEW
+══════════════════════════════════ */
+function updatePreview() {
+  const name = document.getElementById('cfg-name')?.value;
+  const slug = name ? name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'-').replace(/-+/g,'-') : 'studio-monako';
+  const sp = document.getElementById('slug-preview');
+  if(sp) sp.textContent = slug || 'studio-monako';
+}
+
+/* ══════════════════════════════════
+   LOGO UPLOAD
+══════════════════════════════════ */
+function handleLogoUpload(e) {
+  const f = e.target.files[0];
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const el = document.getElementById('logo-preview');
+    el.style.backgroundImage = `url(${ev.target.result})`;
+    el.style.backgroundSize = 'cover';
+    el.textContent = '';
+  };
+  reader.readAsDataURL(f);
+}
+
+/* ══════════════════════════════════
+   INVITE SYSTEM
+══════════════════════════════════ */
+function generateInvite() {
+  const token = Math.random().toString(36).substr(2,24).toUpperCase();
+  const link = `https://monako.app/convite/${token}`;
+  document.getElementById('invite-link-val').value = link;
+  document.getElementById('invite-link-wrap').style.display = 'block';
+}
+function copyInviteLink() {
+  const val = document.getElementById('invite-link-val').value;
+  navigator.clipboard.writeText(val).catch(() => {});
+}
+
+/* ══════════════════════════════════
+   CALENDAR
+══════════════════════════════════ */
+let calState = { year: new Date().getFullYear(), month: new Date().getMonth(), view: 'month' };
+const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+// Demo events — in real app these come from Supabase
+const CAL_EVENTS = {};
+
+function buildCalendar() {
+  const { year, month, view } = calState;
+  document.getElementById('cal-month-label').textContent = `${MONTHS[month]} ${year}`;
+  document.getElementById('cal-month-view').style.display = view === 'month' ? 'block' : 'none';
+  document.getElementById('cal-week-view').style.display  = view === 'week'  ? 'block' : 'none';
+  document.getElementById('cal-day-view').style.display   = view === 'day'   ? 'block' : 'none';
+  if(view === 'month') buildMonthView();
+  else if(view === 'week') buildWeekView();
+}
+
+function buildMonthView() {
+  const { year, month } = calState;
+  const grid = document.getElementById('cal-days-grid');
+  grid.innerHTML = '';
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const daysInPrev = new Date(year, month, 0).getDate();
+  const today = new Date();
+
+  for(let i = firstDay - 1; i >= 0; i--) {
+    const cell = document.createElement('div');
+    cell.className = 'cal-day other';
+    cell.innerHTML = `<div class="cal-day-num">${daysInPrev - i}</div>`;
+    grid.appendChild(cell);
+  }
+  for(let d = 1; d <= daysInMonth; d++) {
+    const cell = document.createElement('div');
+    const isToday = d === today.getDate() && month === today.getMonth() && year === today.getFullYear();
+    cell.className = 'cal-day' + (isToday ? ' today' : '');
+    cell.innerHTML = `<div class="cal-day-num">${d}</div>`;
+    cell.addEventListener('click', () => {
+      calState.view = 'day';
+      document.querySelectorAll('.cal-view-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.cal-view-btn')[2].classList.add('active');
+      buildCalendar();
+    });
+    const key = `${year}-${month+1}-${d}`;
+    if(CAL_EVENTS[key]) {
+      CAL_EVENTS[key].slice(0,2).forEach(ev => {
+        const e = document.createElement('div');
+        e.className = `cal-event ${ev.cls || 'c1'}`;
+        e.textContent = ev.title;
+        cell.appendChild(e);
+      });
+    }
+    grid.appendChild(cell);
+  }
+  const total = firstDay + daysInMonth;
+  const rem = total % 7 === 0 ? 0 : 7 - (total % 7);
+  for(let i = 1; i <= rem; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'cal-day other';
+    cell.innerHTML = `<div class="cal-day-num">${i}</div>`;
+    grid.appendChild(cell);
+  }
+}
+
+function buildWeekView() {
+  const days = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const today = new Date().getDay();
+  const header = document.getElementById('cal-week-header');
+  const grid   = document.getElementById('cal-week-grid');
+  header.innerHTML = '<div style="font-size:10px;color:rgba(186,186,186,0.2);padding:10px 4px;text-align:right;"></div>';
+  days.forEach((d, i) => {
+    const isT = i === today;
+    header.innerHTML += `<div style="text-align:center;padding:10px 4px;font-size:12px;font-weight:600;color:${isT?'var(--orange)':'rgba(186,186,186,0.5)'};">${d}</div>`;
+  });
+  grid.innerHTML = '';
+  const hours = [8,9,10,11,12,13,14,15,16,17,18,19];
+  hours.forEach(h => {
+    grid.innerHTML += `<div style="font-size:10px;color:rgba(186,186,186,0.3);padding-top:8px;text-align:right;padding-right:10px;">${h}:00</div>`;
+    for(let d = 0; d < 7; d++) {
+      grid.innerHTML += `<div style="min-height:50px;border-radius:6px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);cursor:pointer;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,0.05)'" onmouseout="this.style.background='rgba(255,255,255,0.02)'" onclick="openModal('modal-appt')"></div>`;
+    }
+  });
+}
+
+function calPrev() { calState.month--; if(calState.month<0){calState.month=11;calState.year--;} buildCalendar(); }
+function calNext() { calState.month++; if(calState.month>11){calState.month=0;calState.year++;} buildCalendar(); }
+function calView(v, btn) {
+  calState.view = v;
+  document.querySelectorAll('.cal-view-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  buildCalendar();
+}
+
+/* ══════════════════════════════════
+   PILL TOGGLES
+══════════════════════════════════ */
+document.querySelectorAll('.pill-toggle:not(.hour-day-toggle)').forEach(t => {
+  if(!t.getAttribute('onclick')) t.addEventListener('click', () => t.classList.toggle('off'));
+});
+</script>
+</body>
+</html>

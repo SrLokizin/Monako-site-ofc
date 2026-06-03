@@ -1,0 +1,1 @@
+DROP TRIGGER IF EXISTS trg_set_organization_created_by ON public.organizations;

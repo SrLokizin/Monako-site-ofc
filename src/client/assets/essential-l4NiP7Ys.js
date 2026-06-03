@@ -1,0 +1,1 @@
+import{j as t}from"./index-DcVvxuxZ.js";function i(){return t.jsx("iframe",{src:"/dist/client/Checkout-Essencial.html",title:"Checkout — Essential",style:{position:"fixed",inset:0,width:"100vw",height:"100vh",border:0}})}export{i as component};
